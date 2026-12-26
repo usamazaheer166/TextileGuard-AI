@@ -361,7 +361,13 @@ class TextileInferenceEngine:
             else:
                 dets = [d for d in dets if d.confidence >= c]
         else:
-            dets = self.detector.predict(image_rgb, conf=c, iou=i)
+            pc_map = self.per_class_thresholds.get("standard", {})
+            if conf is None and pc_map:
+                min_t = min(float(v) for v in pc_map.values())
+                raw = self.detector.predict(image_rgb, conf=min_t, iou=i)
+                dets = [d for d in raw if d.confidence >= float(pc_map.get(d.class_name, c))]
+            else:
+                dets = self.detector.predict(image_rgb, conf=c, iou=i)
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         det_dicts = [d.to_dict() for d in dets]
         class_counts: dict[str, int] = {}

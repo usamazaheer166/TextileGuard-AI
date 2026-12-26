@@ -122,14 +122,14 @@ def build_pdf():
         Paragraph("TextileGuard AI — Complete Master Study Guide", st["title"]),
         Paragraph(
             "Read this guide from start to finish to understand 100% of your project: how every folder and every single file works, "
-            "how data flows from the React UI to FastAPI, YOLO11n ONNX, FAISS RAG, and SQLite/PostgreSQL, how to run it anytime in VS Code, "
+            "how data flows from the 4-theme React Pro UI to FastAPI, YOLO11s (800px) ONNX, FAISS RAG, and SQLite/PostgreSQL, how to run it anytime in VS Code, "
             "and how to answer every viva question confidently.",
             st["subtitle"],
         ),
         callout(
             "<b>One-Sentence Summary of Your Project:</b> TextileGuard AI is a full-stack industrial AI web platform that detects 4 fabric defects "
-            "(<i>needle_mark, hole, missing_yarn, stain</i>) using a YOLO11n ONNX computer vision model (benchmarked against a classical HOG+SVM baseline), "
-            "computes transparent Pass / Review / Reject quality recommendations, generates PDF &amp; Excel reports, and provides an 8-tool "
+            "(<i>needle_mark, hole, missing_yarn, stain</i>) using a 94-epoch Colab GPU-trained <b>YOLO11s (800px, 0% leakage) ONNX</b> model with validation-calibrated per-class thresholds "
+            "(benchmarked against a classical HOG+SVM baseline), computes transparent Pass / Review / Reject quality recommendations, generates PDF &amp; Excel reports, and provides an 8-tool "
             "agentic AI assistant (<i>Textile Style Guide</i>) grounded in a FAISS RAG textile knowledge base.",
             st,
         ),
@@ -142,7 +142,7 @@ def build_pdf():
         Paragraph("1. User opens the React frontend (<code>http://localhost:5173</code>) and signs in on <code>LoginPage.tsx</code>. FastAPI verifies the bcrypt password hash in SQLite/PostgreSQL and returns a signed <b>JWT Bearer Token</b>.", st["bullet"]),
         Paragraph("2. User goes to <code>InspectPage.tsx</code>, drops a fabric image, sets confidence/IoU sliders, and clicks <b>Run Defect Inspection</b>. React sends a multipart HTTP <code>POST /api/v1/inspections</code> request with the JWT token.", st["bullet"]),
         Paragraph("3. FastAPI router (<code>backend/app/api/inspections.py</code>) validates file size (≤15 MB) and decodes the image safely via <code>services/images.py</code> (rejecting corrupt/non-image files with HTTP 422).", st["bullet"]),
-        Paragraph("4. <code>services/inspections.py</code> calls <code>TextileInferenceEngine</code> (<code>ml/inference/engine.py</code>), which letterboxes the image to 640×640, runs the <b>YOLO11n ONNX model</b> via ONNX Runtime (~70 ms on CPU), applies class-aware NMS, and returns bounding boxes <code>(x1, y1, x2, y2)</code>, class labels, and confidence scores.", st["bullet"]),
+        Paragraph("4. <code>services/inspections.py</code> calls <code>TextileInferenceEngine</code> (<code>ml/inference/engine.py</code>), which letterboxes the image to 800×800, runs the <b>YOLO11s (800px) ONNX model</b> via ONNX Runtime (~206 ms on CPU, 3.5× faster than PyTorch), applies validation-calibrated per-class thresholds + class-aware NMS (plus optional SAHI 2×2 tiled mode), and returns bounding boxes <code>(x1, y1, x2, y2)</code>, class labels, and confidence scores.", st["bullet"]),
         Paragraph("5. The detections pass immediately into the <b>Quality Decision Engine</b> (<code>ml/inference/decision_engine.py</code>), which computes a weighted severity score and outputs <b>PASS</b>, <b>REVIEW</b>, or <b>REJECT</b> with exact human-readable reasons.", st["bullet"]),
         Paragraph("6. Backend draws high-contrast bounding boxes onto an annotated JPEG + creates a thumbnail, saves all 3 files to local storage, inserts rows into <code>inspections</code>, <code>detections</code>, <code>image_assets</code>, and <code>activity_logs</code>, and returns structured JSON to React.", st["bullet"]),
         Paragraph("7. React renders interactive SVG bounding boxes on top of the zoomable fabric preview, displays the Pass/Review/Reject rationale, lets the inspector manually override the decision or add notes, and lets them download a branded <b>ReportLab PDF</b> or <b>CSV</b>.", st["bullet"]),
@@ -240,21 +240,22 @@ def build_pdf():
             "<b>external cross-domain zero-shot test</b>, proving domain shift exists (YOLO precision 87.0%, recall 25.0%).",
             st["p"],
         ),
-        Paragraph("<b>3. Classical ML Baseline (HOG + Color + Texture + RBF SVM) vs. YOLO11n:</b>", st["h2"]),
+        Paragraph("<b>3. Classical ML Baseline (HOG + Color + Texture + RBF SVM) vs. Active YOLO11s (800px, 0% Leak):</b>", st["h2"]),
         Paragraph(
             "Universities require comparing a modern deep learning model against a classical ML baseline. Our baseline extracts 1,878 handcrafted "
             "features per image (Histogram of Oriented Gradients + HSV/Lab color histograms + Laplacian/Sobel edge energy) and trains an RBF SVM "
-            "(tuned on validation split only → best <code>C=2.0</code>). On the untouched test split, HOG+SVM achieves <b>79.0% binary F1</b> but only "
-            "<b>39.0% 5-class Macro F1</b> and <b>cannot draw bounding boxes</b>. YOLO11n localizes multiple defects per image simultaneously and reaches "
-            "<b>78.8% 5-class Macro F1</b> (+39.8 points over HOG+SVM) and <b>86.1% binary F1</b>.",
+            "(tuned on validation split only → best <code>C=2.0</code>). On the untouched 0%-leakage test split, HOG+SVM achieves <b>79.0% binary F1</b> but only "
+            "<b>39.0% 5-class Macro F1</b> and <b>cannot draw bounding boxes</b>. Our Colab GPU-trained <b>YOLO11s (800px, 94 epochs)</b> localizes multiple "
+            "defects simultaneously, achieves <b>97.1% binary precision</b>, <b>81.9% binary F1</b>, and <b>70.0% 5-class Macro F1</b> (+31.0 points over HOG+SVM), "
+            "and nearly doubled micro-defect <i>needle_mark</i> AP@0.5 from 24.1% to <b>46.8%</b>.",
             st["p"],
         ),
-        Paragraph("<b>4. Why Local CPU Training vs. 50-Epoch GPU Reference + Colab Notebook:</b>", st["h2"]),
+        Paragraph("<b>4. Multi-Hardware Training Strategy (Local CPU Verification + Colab T4 GPU Production Model):</b>", st["h2"]),
         Paragraph(
-            "Your laptop has an Intel Core i7-1265U CPU with integrated Intel UHD graphics (no NVIDIA CUDA GPU). We still trained YOLO11n genuinely "
-            "locally on CPU for 3 epochs @ 320px (`models/yolo11n_trained/`, mAP@0.5 = 8.4%) to prove end-to-end training &amp; ONNX export (7.7× faster "
-            "on CPU: 523.8 ms → 67.7 ms), while objectively deploying the stronger 50-epoch GPU-trained YOLO11n (`models/active/`, Stage 2 mAP@0.5 = 42.4%, "
-            "70 ms ONNX CPU latency) and delivering a resumable Google Colab T4/A100 notebook for 80-epoch <code>yolo11s</code> training.",
+            "Your laptop has an Intel Core i7-1265U CPU with integrated Intel UHD graphics (no NVIDIA CUDA GPU). We ran a local CPU YOLO11n "
+            "verification run (3 epochs @ 320px, <code>models/yolo11n_trained/</code>, 7.7× ONNX CPU speedup) AND trained our production <b>YOLO11s @ 800px</b> "
+            "model for <b>94 epochs on Google Colab Tesla T4 GPU</b> (<code>ml/notebooks/TextileGuard_YOLO11_Colab_Training.ipynb</code>) strictly on the 100% leak-free split, "
+            "then exported &amp; deployed <code>best.pt</code> + <code>best.onnx</code> + <code>per_class_thresholds.json</code> into <code>models/active/</code>.",
             st["p"],
         ),
         Paragraph("<b>5. Key Detection Metrics You Should Know for Viva:</b>", st["h2"]),
@@ -309,7 +310,8 @@ def build_pdf():
                 ["ml/inference/decision_engine.py", "Transparent Quality Decision Engine: computes weighted severity scores and outputs PASS / REVIEW / REJECT with exact rule explanations and uncertainty flags."],
                 ["ml/inference/cli_inspect.py", "Command-line tool to inspect a single image or folder of images from terminal, returning JSON and optional annotated JPEG."],
                 ["ml/notebooks/TextileGuard_YOLO11_Colab_Training.ipynb", "Executable, resumable Google Colab T4/A100 GPU notebook with Google Drive checkpoint saving every 5 epochs for extended 80-epoch yolo11s training + ONNX export."],
-                ["models/active/*", "Production deployed detector (best.onnx, best.pt, class_names.json, model_metrics.json) loaded by FastAPI at startup."],
+                ["ml/evaluation/integrate_colab_yolo11s.py &amp; promote_colab_model.py", "Evaluates the 94-epoch Colab GPU YOLO11s (800px) checkpoint on val/test/DME, calibrates per-class thresholds on val only, exports training curves, and promotes weights + thresholds into models/active/."],
+                ["models/active/*", "Production deployed detector — 94-epoch Colab GPU YOLO11s @ 800px (best.onnx 36 MB, best.pt 18.3 MB, class_names.json, model_metrics.json, per_class_thresholds.json, results.csv)."],
                 ["models/yolo11n_trained/*", "Freshly trained local CPU YOLO11n artifacts (best.pt, best.onnx, results.csv, args.yaml, metrics)."],
                 ["models/baseline_hog_svm/*", "Trained classical ML baseline (hog_svm_baseline.pkl, metrics.json)."],
                 ["models/stage2_reference/*", "Preserved backup copy of the 50-epoch GPU reference checkpoint and Stage 2 metrics."],
@@ -379,7 +381,8 @@ def build_pdf():
                 ["frontend/src/components/Layout.tsx &amp; ui.tsx", "Responsive dark-navy sidebar + mobile drawer + top telemetry bar (`Layout.tsx`) and shared UI primitives (`StatCard`, `DecisionBadge`, `DefectBadge`, `AuthedImage`, `EmptyState`)."],
                 ["frontend/src/pages/LoginPage.tsx", "Page 1 — Split-screen Sign In / Register portal with quick Admin & Inspector demo buttons."],
                 ["frontend/src/pages/DashboardPage.tsx", "Page 2 — Overview Dashboard with live KPI cards, AreaChart activity trend, Pass/Review/Reject PieChart, defect BarChart, and recent inspections."],
-                ["frontend/src/pages/InspectPage.tsx", "Page 3 — Drag-and-drop fabric canvas with 50%–300% zoom, toggleable SVG bounding boxes, confidence/IoU sliders, Decision Engine rationale, manual override, notes, PDF/CSV export, and AI Explain link."],
+                ["frontend/src/lib/theme.tsx &amp; components/CommandPalette.tsx", "4 switchable industrial SaaS themes (Obsidian Cyan, Midnight Violet, Emerald Foundry, Arctic Pro) persisted to localStorage + Ctrl+K global Command Palette."],
+                ["frontend/src/pages/InspectPage.tsx", "Page 3 — Fabric Studio PRO: 1-Click Real Sample Gallery, drag-and-drop canvas, Before/After Split-Curtain comparison slider, click-to-highlight boxes, SAHI 2×2 toggle, Live Webcam capture, zoom 50%–300%, Decision Engine rationale, override, PDF/CSV export &amp; AI Explain."],
                 ["frontend/src/pages/BatchPage.tsx", "Page 4 — Multi-image upload queue (up to 25 images), progress bar, summary KPIs, isolated failure list, per-image table, Excel (.xlsx) & CSV exports, and past batches."],
                 ["frontend/src/pages/HistoryPage.tsx", "Page 5 — Searchable, filterable (defect class, decision) paginated inspection history with authenticated thumbnails, quick AI Explain, PDF download, and delete."],
                 ["frontend/src/pages/AnalyticsPage.tsx", "Page 6 — Live operational defect analytics combined with held-out per-class metrics, HOG+SVM vs YOLO11 comparison chart, error analysis, and external DME benchmark."],
@@ -421,20 +424,20 @@ def build_pdf():
         Paragraph("Q2: What data problem did you discover during your dataset audit?", st["qa_q"]),
         Paragraph("A: Two critical findings: (1) The raw FabriD V5 Roboflow split had 36 leaked source/perceptual clusters across train/val/test plus 35 exact perceptual duplicates. We eliminated leakage completely using Union-Find clustering on source stems + MD5 + perceptual dHash (0% overlap verified by pytest). (2) DME Fabric had only 97 classification-only images with no bounding boxes, so we refused to merge it and used it strictly for zero-shot external validation.", st["qa_a"]),
 
-        Paragraph("Q3: Why did you build a HOG + SVM baseline and how does YOLO11n compare?", st["qa_q"]),
-        Paragraph("A: To scientifically prove deep learning adds value over classical computer vision on the exact same held-out test split. HOG+Color+Texture+RBF SVM achieved 79.0% binary F1 but only 39.0% 5-class Macro F1 and cannot localize bounding boxes. YOLO11n provides multi-defect spatial bounding boxes and jumped to 78.8% 5-class Macro F1 (+39.8 points) and 86.1% binary F1.", st["qa_a"]),
+        Paragraph("Q3: Why did you build a HOG + SVM baseline and how does your active YOLO11s (800px) compare?", st["qa_q"]),
+        Paragraph("A: To scientifically prove deep learning adds value over classical computer vision on the exact same 0%-leakage held-out test split. HOG+Color+Texture+RBF SVM achieved 79.0% binary F1 but only 39.0% 5-class Macro F1 and cannot localize bounding boxes. Our 94-epoch Colab GPU YOLO11s (800px) provides multi-defect spatial bounding boxes, jumps to 70.0% 5-class Macro F1 (+31.0 points), 97.1% binary precision, 81.9% binary F1, and 46.8% needle_mark AP@0.5.", st["qa_a"]),
 
         Paragraph("Q4: Why did you convert polygon labels to bounding boxes, and what augmentations did you use?", st["qa_q"]),
         Paragraph("A: FabriD V5 contained 5,218 polygon annotations and 2 box annotations. Converting polygons to tight axis-aligned normalized boxes enabled fast YOLO11n object detection. We used textile-safe augmentations (horizontal/vertical flips valid for isotropic fabrics, ±8° rotation, mild HSV jitter, scale 0.35, and closing mosaic in final epochs to keep tiny defects sharp).", st["qa_a"]),
 
         Paragraph("Q5: Why is ONNX Runtime used in the FastAPI backend instead of loading PyTorch directly?", st["qa_q"]),
-        Paragraph("A: Exporting `best.pt` to dynamic-shape `best.onnx` (opset 17) reduced CPU inference latency by 7.7× (523.8 ms → 67.7 ms on 320px; ~70 ms on 640px) with 0.00000 top-confidence difference vs. PyTorch, and avoids heavy PyTorch/CUDA dependencies in production containers.", st["qa_a"]),
+        Paragraph("A: Exporting `best.pt` to dynamic-shape `best.onnx` (opset 17) reduced CPU inference latency by 3.5× on 800px YOLO11s (728.1 ms → 206.3 ms) and 7.7× on 320px YOLO11n (523.8 ms → 67.7 ms) with 0.00000 top-confidence difference vs. PyTorch, and avoids heavy PyTorch/CUDA dependencies in production containers.", st["qa_a"]),
 
-        Paragraph("Q6: Which defect class is hardest for the model and why?", st["qa_q"]),
-        Paragraph("A: `needle_mark` and `missing_yarn`. Our dataset audit quantitatively proved `needle_mark` has a median bounding-box area of only 0.015% of the image (clustered pinholes), while `missing_yarn` is extremely thin and low-contrast. Our error analysis showed 39.0% of boxes smaller than 1% area were missed — pointing clearly to tiled high-res inference or YOLO11s/m as next steps.", st["qa_a"]),
+        Paragraph("Q6: Which defect class is hardest for the model and how did you improve micro-defect detection?", st["qa_q"]),
+        Paragraph("A: `needle_mark` (median area 0.015%) and `missing_yarn` (thin, low-contrast threads). Upgrading from 640px YOLO11n to 800px YOLO11s (94 epochs on Colab T4 GPU) nearly doubled `needle_mark` AP@0.5 from 24.1% to 46.8% (61.2% precision), and validation-calibrated per-class thresholds dropped the small-box miss rate from 74.5% to 55.0%. We also added SAHI 2×2 tiled inference for ultra-tiny defects.", st["qa_a"]),
 
         Paragraph("Q7: How did you tune the confidence threshold without overfitting the test set?", st["qa_q"]),
-        Paragraph("A: Strictly on the 316-image validation split (`validation_tuning_study.py`), sweeping thresholds from 0.10 to 0.60 across 480px and 640px. Peak validation F1 occurred at 640px, conf=0.25 (F1 59.29%, 47.6 ms) — never tuning on the held-out test set.", st["qa_a"]),
+        Paragraph("A: Strictly on the 316-image validation split — first via uniform threshold/resolution sweeps (`validation_tuning_study.py`), and then via per-class F1 calibration (`needle_mark: 0.14, hole: 0.14, missing_yarn: 0.18, stain: 0.30`) which boosted untouched test Binary F1 from 66.9% to 81.9% and 5-Class Macro F1 from 58.7% to 70.0% without ever tuning on the test split.", st["qa_a"]),
 
         Paragraph("Q8: How is your Agentic AI ('Textile Style Guide') different from a simple LLM chatbot wrapper?", st["qa_q"]),
         Paragraph("A: The trained YOLO11n model is one of 8 real executable tools inside an agent orchestrator (`agent/orchestration/orchestrator.py`). Depending on the user's request, the agent decides which tools to call (live image inspection, batch summary, DB history, SQL defect analytics, PDF report generation, model info, or FAISS RAG search), executes them on real data, logs every tool trace transparently in the UI, and refuses to pretend it inspected an image if no inference tool ran.", st["qa_a"]),

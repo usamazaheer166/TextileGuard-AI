@@ -46,6 +46,15 @@ export function AnalyticsPage() {
               },
             ]
           : []),
+        ...(comp.yolo11s_colab_gpu_800_leakfree?.calibrated_test_eval
+          ? [
+              {
+                model: 'YOLO11s 800px (GPU)',
+                binaryF1: Number(((comp.yolo11s_colab_gpu_800_leakfree.calibrated_test_eval.image_binary?.f1 || 0) * 100).toFixed(1)),
+                macroF1: Number(((comp.yolo11s_colab_gpu_800_leakfree.calibrated_test_eval.image_5class?.macro_f1 || 0) * 100).toFixed(1)),
+              },
+            ]
+          : []),
         ...(comp.yolo11n_stage2_gpu_reference?.held_out_eval_on_clean_split
           ? [
               {

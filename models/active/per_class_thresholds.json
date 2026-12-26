@@ -1,14 +1,14 @@
 {
   "standard": {
-    "needle_mark": 0.21,
-    "hole": 0.3,
-    "missing_yarn": 0.14,
-    "stain": 0.25
+    "needle_mark": 0.14,
+    "hole": 0.14,
+    "missing_yarn": 0.18,
+    "stain": 0.3
   },
   "high_precision_sahi": {
-    "needle_mark": 0.42,
-    "hole": 0.42,
-    "missing_yarn": 0.35,
-    "stain": 0.42
+    "needle_mark": 0.14,
+    "hole": 0.14,
+    "missing_yarn": 0.18,
+    "stain": 0.3
   }
 }

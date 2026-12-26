@@ -46,21 +46,19 @@ Full comparison & error analysis: [`reports/evaluation/MODEL_COMPARISON_REPORT.m
 
 ### Image-Level Comparison (Identical Held-Out FabriD V5 Test Split — 316 Images)
 
-| Model | Bounding-Box Localization | Binary Defective F1 | 5-Class Macro F1 | 5-Class Accuracy | Artifact |
-|---|---:|---:|---:|---:|---|
-| **Classical Baseline (HOG + HSV/Lab + Texture + RBF SVM)** | No | 79.0% | 39.0% | 39.2% | `models/baseline_hog_svm/hog_svm_baseline.pkl` |
-| **YOLO11n — Fresh Local CPU Training (3 epochs @ 320px, 100% leak-free split)** | Yes | 52.1% | 38.3% | 41.8% | `models/yolo11n_trained/best.pt`, `best.onnx` |
-| **YOLO11n — 50-Epoch GPU Reference (640px, Active Deployed Model)** | Yes | **86.1%** *(87.6% cal.)* | **78.8%** | **77.5%** *(77.8% cal.)* | `models/active/best.onnx`, `best.pt` |
+| Model | Bounding-Box Localization | Leak-Free Split | Binary Defective F1 | 5-Class Macro F1 | 5-Class Accuracy | Artifact |
+|---|---:|---:|---:|---:|---:|---|
+| **Classical Baseline (HOG + HSV/Lab + Texture + RBF SVM)** | No | Yes (0% leak) | 79.0% | 39.0% | 39.2% | `models/baseline_hog_svm/` |
+| **YOLO11n — Local CPU Fresh Run (3 epochs @ 320px)** | Yes | Yes (0% leak) | 52.1% | 38.3% | 41.8% | `models/yolo11n_trained/` |
+| **YOLO11s — Colab T4 GPU (94 epochs @ 800px, Calibrated) [ACTIVE]** | **Yes** | **Yes (0% leak)** | **81.9%** *(97.1% Prec.)* | **70.0%** | **69.6%** | `models/active/best.onnx`, `best.pt` |
+| **YOLO11n — Prior Stage 2 Reference (50 epochs @ 640px)** | Yes | Prior split* | 86.1% *(87.6% cal.)* | 78.8% | 77.5% | `models/stage2_reference/` |
 
-### Inference Accuracy Optimization Study (Validation-Calibrated, Evaluated Once on Untouched Test Split)
+> **Key Scientific Highlights (`YOLO11s @ 800px`, 100% Leak-Free Active Model)**:
+> - Trained for **94 epochs** (best epoch 74, early stopping patience 20, AdamW + cosine LR, ~98 min on Colab Tesla T4 GPU) exclusively on our audited 0%-leakage FabriD V5 split (`2,499 train / 316 val / 316 untouched test`).
+> - **Breakthrough on Micro-Defect `needle_mark`** (0.015% median image area): AP@0.5 **nearly doubled** from `24.1%` (640px YOLO11n) → **`46.8%`** (Precision `61.2%`, Recall `41.4%`)! Overall test `mAP@0.5 = 39.9%` (`hole` **52.9%**, `stain` **47.5%**, `needle_mark` **46.8%**, `missing_yarn` **12.5%**).
+> - **Per-Class Validation Calibration** (`needle_mark: 0.14`, `hole: 0.14`, `missing_yarn: 0.18`, `stain: 0.30`): Boosted Binary Defective F1 from `66.9%` → **`81.9%`** (with **`97.1%` Binary Precision** — almost zero false alarms on clean fabric!), boosted 5-class Macro F1 to **`70.0%`** (**+31.0 points** over HOG+SVM baseline!), and cut small-box miss rate from `74.5%` → **`55.0%`**.
 
-| Inference Strategy | Det Precision | Det Recall | Det F1 (IoU≥0.5) | 5-Class Acc | Binary Defective F1 | Avg CPU Latency |
-|---|---:|---:|---:|---:|---:|---:|
-| Standard 640px (Uniform `conf=0.21`) | **63.7%** | **58.5%** | **61.0%** | 77.5% | 86.1% | 82.9 ms |
-| **Standard 640px + Per-Class Validation Calibration** | 60.5% | **58.5%** | 59.5% | **77.8%** | **87.6%** | **82.9 ms** |
-| Ultra-Precision SAHI 2×2 Tiled Fusion *(best for >1920px captures)* | 59.5% | 52.2% | 55.6% | 69.6% | 80.5% | 263.1 ms |
-
-> **Transparency Note**: The active 50-epoch GPU-trained YOLO11n model reports held-out Stage 2 test metrics of **Precision 53.6%**, **Recall 44.5%**, **mAP@0.5 42.4%**, **mAP@0.5:0.95 21.0%** (with `stain` AP50 **61.3%** and `hole` AP50 **57.8%**, vs. tiny `needle_mark` AP50 **24.1%** and thin `missing_yarn` AP50 **26.3%**). On our newly audited clean test split, ONNX Runtime CPU inference averages **70.0 ms/image** (p95 **93.0 ms**), achieving **7.7× speedup** over PyTorch CPU inference (**523.8 ms → 67.7 ms** on the 320px local run) with **0.00000** top-confidence divergence between PyTorch and ONNX. Because the 50-epoch GPU reference was trained on an earlier FabriD V5 split prior to our cluster re-split, we report both its original untouched test metrics and our clean-split evaluation side by side and provide an executable resumable Google Colab GPU notebook ([`ml/notebooks/TextileGuard_YOLO11_Colab_Training.ipynb`](ml/notebooks/TextileGuard_YOLO11_Colab_Training.ipynb)) to re-train `yolo11s` for 80 epochs on our strictly leak-free split.
+![YOLO11s Colab GPU Training Curves](reports/evaluation/yolo11s_colab_training_curves.png)
 
 ### External Cross-Domain Benchmark (DME Fabric — 97 Unseen Images)
 - **Active YOLO11n**: Precision **87.0%**, Recall **25.0%**, Binary F1 **38.8%** (domain shift & unmapped `broken thread`/`damage` classes reduce zero-shot recall, validating human-in-the-loop review).

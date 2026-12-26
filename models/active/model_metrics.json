@@ -1,216 +1,142 @@
 {
-  "generated_utc": "2026-12-18T11:04:37Z",
-  "model": "yolo11n",
-  "ultralytics": "8.4.246",
-  "torch": "2.14.1+cu130",
+  "generated_utc": "2026-12-26T20:05:11Z",
+  "model": "yolo11s",
+  "version": "yolo11s_800_ep100_leakfree_gpu",
   "seed": 42,
-  "imgsz": 640,
+  "imgsz": 800,
   "classes": {
     "0": "needle_mark",
     "1": "hole",
     "2": "missing_yarn",
     "3": "stain"
   },
+  "dataset": "FabriD V5 (Audited 0%-Leakage Group Split, CC BY 4.0 \u2014 2,499 train / 316 val / 316 test)",
   "training": {
-    "tag": "yolo11n",
-    "weights": "yolo11n.pt",
-    "best": "/content/drive/MyDrive/TextileGuard_AI/checkpoints/stage2_v1/yolo11n/weights/best.pt",
-    "last": "/content/drive/MyDrive/TextileGuard_AI/checkpoints/stage2_v1/yolo11n/weights/last.pt",
-    "epochs_logged": 50,
-    "batch_used": 55,
-    "seconds_this_session": 1617,
-    "finished_utc": "2026-12-18T10:52:32Z"
+    "tag": "yolo11s_800_ep100",
+    "starting_weights": "yolo11s.pt",
+    "epochs_logged": 94,
+    "best_epoch": 74,
+    "batch": 16,
+    "imgsz": 800,
+    "lr0": 0.002,
+    "optimizer": "AdamW",
+    "cos_lr": true,
+    "hardware": "Google Colab Tesla T4 GPU (15 GB VRAM)",
+    "seconds": 5887.4
   },
-  "data": {
-    "clean_images": 2909,
-    "groups": 2445,
-    "splits": [
-      {
-        "split": "train",
-        "images": 2325,
-        "pct": 79.9,
-        "negatives": 609,
-        "groups": 1873,
-        "needle_mark_images": 440,
-        "needle_mark_instances": 2101,
-        "hole_images": 386,
-        "hole_instances": 483,
-        "missing_yarn_images": 492,
-        "missing_yarn_instances": 591,
-        "stain_images": 415,
-        "stain_instances": 677
-      },
-      {
-        "split": "val",
-        "images": 293,
-        "pct": 10.1,
-        "negatives": 76,
-        "groups": 287,
-        "needle_mark_images": 55,
-        "needle_mark_instances": 260,
-        "hole_images": 48,
-        "hole_instances": 60,
-        "missing_yarn_images": 62,
-        "missing_yarn_instances": 73,
-        "stain_images": 52,
-        "stain_instances": 83
-      },
-      {
-        "split": "test",
-        "images": 291,
-        "pct": 10.0,
-        "negatives": 76,
-        "groups": 285,
-        "needle_mark_images": 55,
-        "needle_mark_instances": 263,
-        "hole_images": 49,
-        "hole_instances": 59,
-        "missing_yarn_images": 62,
-        "missing_yarn_instances": 73,
-        "stain_images": 52,
-        "stain_instances": 85
-      }
-    ]
-  },
-  "review_gate": {
-    "rows": 64,
-    "decisions": {
-      "accept": 63,
-      "uncertain": 1
-    }
-  },
-  "model_selection": {
-    "criterion": "validation 0.1*mAP50+0.9*mAP50-95",
-    "candidates": {
-      "yolo11n": {
-        "precision": 0.5323045661836528,
-        "recall": 0.4435138504059729,
-        "map50": 0.40953728965764513,
-        "map50_95": 0.18558743907787323,
-        "fitness": 0.20798242413585044
-      }
-    }
+  "operating_point": {
+    "confidence": 0.25,
+    "chosen_on": "validation F1 curve (leak-free val split)"
   },
   "validation": {
-    "precision": 0.5323045661836528,
-    "recall": 0.4435138504059729,
-    "map50": 0.40953728965764513,
-    "map50_95": 0.18558743907787323,
+    "precision": 0.4129,
+    "recall": 0.3976,
+    "f1": 0.4051,
+    "map50": 0.3882,
+    "map50_95": 0.1783,
     "per_class": {
       "needle_mark": {
-        "precision": 0.6221065997931385,
-        "recall": 0.35384615384615387,
-        "f1": 0.4511079594749923,
-        "ap50": 0.3762623095698248,
-        "ap50_95": 0.13170820514214127
+        "precision": 0.4412,
+        "recall": 0.3171,
+        "f1": 0.369,
+        "ap50": 0.3287,
+        "ap50_95": 0.0807
       },
       "hole": {
-        "precision": 0.5344445732414187,
-        "recall": 0.6122989258587167,
-        "f1": 0.5707289178155888,
-        "ap50": 0.5428918076241057,
-        "ap50_95": 0.2418020758152934
+        "precision": 0.5283,
+        "recall": 0.6136,
+        "f1": 0.5678,
+        "ap50": 0.6045,
+        "ap50_95": 0.2799
       },
       "missing_yarn": {
-        "precision": 0.33655612890182746,
-        "recall": 0.2602739726027397,
-        "f1": 0.2935401564105192,
-        "ap50": 0.24245351357606312,
-        "ap50_95": 0.0925568963513737
+        "precision": 0.1723,
+        "recall": 0.122,
+        "f1": 0.1428,
+        "ap50": 0.1014,
+        "ap50_95": 0.0412
       },
       "stain": {
-        "precision": 0.6361109627982268,
-        "recall": 0.5476363493162814,
-        "f1": 0.5885673096982507,
-        "ap50": 0.4765415278605869,
-        "ap50_95": 0.27628257900268455
+        "precision": 0.5096,
+        "recall": 0.5376,
+        "f1": 0.5232,
+        "ap50": 0.5181,
+        "ap50_95": 0.3115
       }
     }
   },
   "test": {
-    "precision": 0.5358481521150077,
-    "recall": 0.44472182961506646,
-    "map50": 0.4237963078843138,
-    "map50_95": 0.20985583158654858,
+    "precision": 0.4592,
+    "recall": 0.3986,
+    "f1": 0.4268,
+    "map50": 0.3992,
+    "map50_95": 0.1655,
     "per_class": {
       "needle_mark": {
-        "precision": 0.45085870482139173,
-        "recall": 0.24714828897338403,
-        "f1": 0.31927748133172634,
-        "ap50": 0.24100708064570844,
-        "ap50_95": 0.08283417612536517
+        "precision": 0.6117,
+        "recall": 0.4135,
+        "f1": 0.4935,
+        "ap50": 0.4677,
+        "ap50_95": 0.1346
       },
       "hole": {
-        "precision": 0.6035085845186232,
-        "recall": 0.6440677966101694,
-        "f1": 0.6231288923801848,
-        "ap50": 0.5776350259888273,
-        "ap50_95": 0.29790213321627246
+        "precision": 0.5577,
+        "recall": 0.5422,
+        "f1": 0.5498,
+        "ap50": 0.5293,
+        "ap50_95": 0.2558
       },
       "missing_yarn": {
-        "precision": 0.3759536919146127,
-        "recall": 0.2876712328767123,
-        "f1": 0.3259403256791058,
-        "ap50": 0.26313486900930294,
-        "ap50_95": 0.09264615299536948
+        "precision": 0.175,
+        "recall": 0.1932,
+        "f1": 0.1836,
+        "ap50": 0.1246,
+        "ap50_95": 0.0333
       },
       "stain": {
-        "precision": 0.7130716272054033,
-        "recall": 0.6,
-        "f1": 0.6516673842596321,
-        "ap50": 0.6134082558934166,
-        "ap50_95": 0.3660408640091873
+        "precision": 0.4923,
+        "recall": 0.4457,
+        "f1": 0.4678,
+        "ap50": 0.4752,
+        "ap50_95": 0.2383
       }
     }
   },
-  "operating_point": {
-    "confidence": 0.2112112112112112,
-    "chosen_on": "validation F1 curve",
-    "test_counts": [
+  "onnx_export": {
+    "onnx_size_mb": 36.02,
+    "pt_size_mb": 18.29,
+    "avg_pt_latency_ms": 728.1,
+    "avg_onnx_latency_ms": 206.3,
+    "parity_samples": [
       {
-        "cls": "needle_mark",
-        "tp": 65,
-        "fp": 80,
-        "fn": 198,
-        "precision_at_op": 0.4483,
-        "recall_at_op": 0.2471,
-        "f1_at_op": 0.3186
+        "image": "IMG_20260505_224524_jpg.rf.ebb2e15e7760bb1462fa45d258610aa9.jpg",
+        "pt_count": 0,
+        "onnx_count": 0,
+        "top_conf_diff": 0.0
       },
       {
-        "cls": "hole",
-        "tp": 35,
-        "fp": 26,
-        "fn": 24,
-        "precision_at_op": 0.5738,
-        "recall_at_op": 0.5932,
-        "f1_at_op": 0.5833
+        "image": "IMG_20260505_224645_jpg.rf.362f6c053cce100ebbd808ff747e88ed.jpg",
+        "pt_count": 0,
+        "onnx_count": 0,
+        "top_conf_diff": 0.0
       },
       {
-        "cls": "missing_yarn",
-        "tp": 22,
-        "fp": 46,
-        "fn": 51,
-        "precision_at_op": 0.3235,
-        "recall_at_op": 0.3014,
-        "f1_at_op": 0.3121
+        "image": "IMG_20260505_224759_jpg.rf.6e39b39dee6846d20d0688df2681754b.jpg",
+        "pt_count": 0,
+        "onnx_count": 0,
+        "top_conf_diff": 0.0
       },
       {
-        "cls": "stain",
-        "tp": 49,
-        "fp": 23,
-        "fn": 36,
-        "precision_at_op": 0.6806,
-        "recall_at_op": 0.5765,
-        "f1_at_op": 0.6242
+        "image": "IMG_20260505_225106_jpg.rf.641e703cb076503d619d5623470ada4f.jpg",
+        "pt_count": 0,
+        "onnx_count": 0,
+        "top_conf_diff": 0.0
       },
       {
-        "cls": "ALL",
-        "tp": 171,
-        "fp": 175,
-        "fn": 309,
-        "precision_at_op": 0.4942,
-        "recall_at_op": 0.3562,
-        "f1_at_op": 0.414
+        "image": "IMG_20260505_225238_jpg.rf.180aeacfa10a17c356160e258dda3bf9.jpg",
+        "pt_count": 0,
+        "onnx_count": 0,
+        "top_conf_diff": 0.0
       }
     ]
   }

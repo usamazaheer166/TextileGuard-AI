@@ -1,191 +1,128 @@
 {
   "standard_uniform_021": {
     "thresholds": {
-      "needle_mark": 0.2112112112112112,
-      "hole": 0.2112112112112112,
-      "missing_yarn": 0.2112112112112112,
-      "stain": 0.2112112112112112
+      "needle_mark": 0.25,
+      "hole": 0.25,
+      "missing_yarn": 0.25,
+      "stain": 0.25
     },
-    "avg_ms": 82.9,
+    "avg_ms": 540.1,
     "test": {
       "detection_iou50": {
-        "tp": 377,
-        "fp": 215,
-        "fn": 267,
-        "precision": 0.6368,
-        "recall": 0.5854,
-        "f1": 0.61,
+        "tp": 163,
+        "fp": 74,
+        "fn": 481,
+        "precision": 0.6878,
+        "recall": 0.2531,
+        "f1": 0.37,
         "per_class": {
           "needle_mark": {
-            "tp": 237,
-            "fp": 137,
-            "fn": 144,
-            "precision": 0.6337,
-            "recall": 0.622,
-            "f1": 0.6278
+            "tp": 79,
+            "fp": 27,
+            "fn": 302,
+            "precision": 0.7453,
+            "recall": 0.2073,
+            "f1": 0.3244
           },
           "hole": {
-            "tp": 50,
-            "fp": 26,
-            "fn": 33,
-            "precision": 0.6579,
-            "recall": 0.6024,
-            "f1": 0.6289
+            "tp": 38,
+            "fp": 11,
+            "fn": 45,
+            "precision": 0.7755,
+            "recall": 0.4578,
+            "f1": 0.5758
           },
           "missing_yarn": {
-            "tp": 34,
-            "fp": 33,
-            "fn": 54,
-            "precision": 0.5075,
-            "recall": 0.3864,
-            "f1": 0.4387
+            "tp": 7,
+            "fp": 15,
+            "fn": 81,
+            "precision": 0.3182,
+            "recall": 0.0795,
+            "f1": 0.1273
           },
           "stain": {
-            "tp": 56,
-            "fp": 19,
-            "fn": 36,
-            "precision": 0.7467,
-            "recall": 0.6087,
-            "f1": 0.6707
+            "tp": 39,
+            "fp": 21,
+            "fn": 53,
+            "precision": 0.65,
+            "recall": 0.4239,
+            "f1": 0.5132
           }
         }
       },
       "image_5class": {
-        "accuracy": 0.7753,
-        "macro_f1": 0.7877
+        "accuracy": 0.5854,
+        "macro_f1": 0.5868
       },
       "image_binary": {
-        "precision": 0.9688,
-        "recall": 0.775,
-        "f1": 0.8611
+        "precision": 0.9918,
+        "recall": 0.5042,
+        "f1": 0.6685
       },
-      "small_box_miss_rate_pct": 39.0
+      "small_box_miss_rate_pct": 74.5
     }
   },
   "standard_per_class_calibrated": {
     "thresholds": {
-      "needle_mark": 0.21,
-      "hole": 0.3,
-      "missing_yarn": 0.14,
-      "stain": 0.25
+      "needle_mark": 0.14,
+      "hole": 0.14,
+      "missing_yarn": 0.18,
+      "stain": 0.3
     },
-    "avg_ms": 82.9,
+    "avg_ms": 540.1,
     "test": {
       "detection_iou50": {
-        "tp": 377,
-        "fp": 246,
-        "fn": 267,
-        "precision": 0.6051,
-        "recall": 0.5854,
-        "f1": 0.5951,
-        "per_class": {
-          "needle_mark": {
-            "tp": 237,
-            "fp": 137,
-            "fn": 144,
-            "precision": 0.6337,
-            "recall": 0.622,
-            "f1": 0.6278
-          },
-          "hole": {
-            "tp": 46,
-            "fp": 16,
-            "fn": 37,
-            "precision": 0.7419,
-            "recall": 0.5542,
-            "f1": 0.6345
-          },
-          "missing_yarn": {
-            "tp": 41,
-            "fp": 76,
-            "fn": 47,
-            "precision": 0.3504,
-            "recall": 0.4659,
-            "f1": 0.4
-          },
-          "stain": {
-            "tp": 53,
-            "fp": 17,
-            "fn": 39,
-            "precision": 0.7571,
-            "recall": 0.5761,
-            "f1": 0.6543
-          }
-        }
-      },
-      "image_5class": {
-        "accuracy": 0.7785,
-        "macro_f1": 0.7875
-      },
-      "image_binary": {
-        "precision": 0.9557,
-        "recall": 0.8083,
-        "f1": 0.8758
-      },
-      "small_box_miss_rate_pct": 40.0
-    }
-  },
-  "sahi_2x2_tiled_per_class_calibrated": {
-    "thresholds": {
-      "needle_mark": 0.42,
-      "hole": 0.42,
-      "missing_yarn": 0.35,
-      "stain": 0.42
-    },
-    "avg_ms": 263.1,
-    "test": {
-      "detection_iou50": {
-        "tp": 336,
+        "tp": 266,
         "fp": 229,
-        "fn": 308,
-        "precision": 0.5947,
-        "recall": 0.5217,
-        "f1": 0.5558,
+        "fn": 378,
+        "precision": 0.5374,
+        "recall": 0.413,
+        "f1": 0.4671,
         "per_class": {
           "needle_mark": {
-            "tp": 211,
-            "fp": 137,
-            "fn": 170,
-            "precision": 0.6063,
-            "recall": 0.5538,
-            "f1": 0.5789
+            "tp": 175,
+            "fp": 130,
+            "fn": 206,
+            "precision": 0.5738,
+            "recall": 0.4593,
+            "f1": 0.5102
           },
           "hole": {
-            "tp": 48,
-            "fp": 23,
-            "fn": 35,
-            "precision": 0.6761,
-            "recall": 0.5783,
-            "f1": 0.6234
+            "tp": 43,
+            "fp": 32,
+            "fn": 40,
+            "precision": 0.5733,
+            "recall": 0.5181,
+            "f1": 0.5443
           },
           "missing_yarn": {
-            "tp": 25,
-            "fp": 30,
-            "fn": 63,
-            "precision": 0.4545,
-            "recall": 0.2841,
-            "f1": 0.3497
+            "tp": 11,
+            "fp": 51,
+            "fn": 77,
+            "precision": 0.1774,
+            "recall": 0.125,
+            "f1": 0.1467
           },
           "stain": {
-            "tp": 52,
-            "fp": 39,
-            "fn": 40,
-            "precision": 0.5714,
-            "recall": 0.5652,
-            "f1": 0.5683
+            "tp": 37,
+            "fp": 16,
+            "fn": 55,
+            "precision": 0.6981,
+            "recall": 0.4022,
+            "f1": 0.5103
           }
         }
       },
       "image_5class": {
         "accuracy": 0.6962,
-        "macro_f1": 0.7025
+        "macro_f1": 0.6995
       },
       "image_binary": {
-        "precision": 0.9706,
-        "recall": 0.6875,
-        "f1": 0.8049
+        "precision": 0.9714,
+        "recall": 0.7083,
+        "f1": 0.8193
       },
-      "small_box_miss_rate_pct": 45.4
+      "small_box_miss_rate_pct": 55.0
     }
   }
 }
