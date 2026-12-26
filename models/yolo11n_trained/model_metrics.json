@@ -1,0 +1,171 @@
+{
+  "generated_utc": "2026-12-25T16:25:34Z",
+  "model": "yolo11n",
+  "version": "yolo11n_fabrid_clean_ep3",
+  "seed": 42,
+  "imgsz": 320,
+  "classes": {
+    "0": "needle_mark",
+    "1": "hole",
+    "2": "missing_yarn",
+    "3": "stain"
+  },
+  "dataset": "FabriD V5 (Audited Leakage-Free Group Split, CC BY 4.0)",
+  "training": {
+    "tag": "yolo11n_fabrid_clean_ep3",
+    "starting_weights": "TextileGuard-AI\\ml\\training\\yolo11n.pt",
+    "epochs": 3,
+    "batch": 32,
+    "lr0": 0.004,
+    "optimizer": "AdamW",
+    "device": "cpu",
+    "seconds": 1414.4
+  },
+  "operating_point": {
+    "confidence": 0.25,
+    "chosen_on": "validation F1 curve"
+  },
+  "validation": {
+    "precision": 0.4145,
+    "recall": 0.0988,
+    "f1": 0.1596,
+    "map50": 0.0896,
+    "map50_95": 0.0279,
+    "per_class": {
+      "needle_mark": {
+        "precision": 0.0931,
+        "recall": 0.0091,
+        "f1": 0.0167,
+        "ap50": 0.0105,
+        "ap50_95": 0.0024
+      },
+      "hole": {
+        "precision": 0.2191,
+        "recall": 0.1818,
+        "f1": 0.1987,
+        "ap50": 0.1477,
+        "ap50_95": 0.0415
+      },
+      "missing_yarn": {
+        "precision": 1.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap50": 0.0018,
+        "ap50_95": 0.0004
+      },
+      "stain": {
+        "precision": 0.3457,
+        "recall": 0.2043,
+        "f1": 0.2568,
+        "ap50": 0.1985,
+        "ap50_95": 0.0674
+      }
+    }
+  },
+  "test": {
+    "precision": 0.1597,
+    "recall": 0.1411,
+    "f1": 0.1499,
+    "map50": 0.0837,
+    "map50_95": 0.0261,
+    "per_class": {
+      "needle_mark": {
+        "precision": 0.1472,
+        "recall": 0.0157,
+        "f1": 0.0285,
+        "ap50": 0.021,
+        "ap50_95": 0.0034
+      },
+      "hole": {
+        "precision": 0.2092,
+        "recall": 0.2771,
+        "f1": 0.2384,
+        "ap50": 0.1561,
+        "ap50_95": 0.0504
+      },
+      "missing_yarn": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap50": 0.005,
+        "ap50_95": 0.0011
+      },
+      "stain": {
+        "precision": 0.2825,
+        "recall": 0.2717,
+        "f1": 0.277,
+        "ap50": 0.1529,
+        "ap50_95": 0.0495
+      }
+    }
+  },
+  "onnx_export": {
+    "onnx_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\TextileGuard-AI\\models\\yolo11n_trained\\best.onnx",
+    "onnx_size_mb": 10.0,
+    "pt_size_mb": 5.21,
+    "avg_pt_latency_ms": 523.8,
+    "avg_onnx_latency_ms": 67.7,
+    "parity_samples": [
+      {
+        "image": "IMG_20260505_224524_jpg.rf.ebb2e15e7760bb1462fa45d258610aa9.jpg",
+        "pt_detections": 0,
+        "onnx_detections": 0,
+        "top_conf_diff": 0.0
+      },
+      {
+        "image": "IMG_20260505_224645_jpg.rf.362f6c053cce100ebbd808ff747e88ed.jpg",
+        "pt_detections": 0,
+        "onnx_detections": 0,
+        "top_conf_diff": 0.0
+      },
+      {
+        "image": "IMG_20260505_224759_jpg.rf.6e39b39dee6846d20d0688df2681754b.jpg",
+        "pt_detections": 0,
+        "onnx_detections": 0,
+        "top_conf_diff": 0.0
+      },
+      {
+        "image": "IMG_20260505_225106_jpg.rf.641e703cb076503d619d5623470ada4f.jpg",
+        "pt_detections": 0,
+        "onnx_detections": 0,
+        "top_conf_diff": 0.0
+      },
+      {
+        "image": "IMG_20260505_225238_jpg.rf.180aeacfa10a17c356160e258dda3bf9.jpg",
+        "pt_detections": 0,
+        "onnx_detections": 0,
+        "top_conf_diff": 0.0
+      },
+      {
+        "image": "IMG_20260505_225535_jpg.rf.ccdcd384656c7546656189971dd220f2.jpg",
+        "pt_detections": 0,
+        "onnx_detections": 0,
+        "top_conf_diff": 0.0
+      },
+      {
+        "image": "IMG_20260505_231959_jpg.rf.497c5381f81d6901f284116be785cde4.jpg",
+        "pt_detections": 0,
+        "onnx_detections": 0,
+        "top_conf_diff": 0.0
+      },
+      {
+        "image": "IMG_20260505_232020_jpg.rf.89cd2551ffd7cd98f74f7142778592c0.jpg",
+        "pt_detections": 0,
+        "onnx_detections": 0,
+        "top_conf_diff": 0.0
+      },
+      {
+        "image": "IMG_20260505_232050_jpg.rf.26f8783310c2b66ed783ef205362dd7d.jpg",
+        "pt_detections": 0,
+        "onnx_detections": 0,
+        "top_conf_diff": 0.0
+      },
+      {
+        "image": "IMG_20260505_232527_jpg.rf.e3b8d2cdd2c7669612978dab869ba0de.jpg",
+        "pt_detections": 0,
+        "onnx_detections": 0,
+        "top_conf_diff": 0.0
+      }
+    ]
+  }
+}

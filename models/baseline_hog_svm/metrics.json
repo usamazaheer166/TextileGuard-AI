@@ -1,0 +1,141 @@
+{
+  "model": "HOG + Color/Texture + SVM (Classical ML Baseline)",
+  "task": "image_level_5class_classification",
+  "supports_bounding_boxes": false,
+  "feature_dim": 1878,
+  "best_config": {
+    "kernel": "rbf",
+    "C": 2.0
+  },
+  "validation_tuning_runs": [
+    {
+      "kernel": "rbf",
+      "C": 0.5,
+      "val_macro_f1": 0.3296,
+      "val_accuracy": 0.3513,
+      "train_seconds": 158.6
+    },
+    {
+      "kernel": "rbf",
+      "C": 2.0,
+      "val_macro_f1": 0.3534,
+      "val_accuracy": 0.3639,
+      "train_seconds": 155.59
+    },
+    {
+      "kernel": "rbf",
+      "C": 5.0,
+      "val_macro_f1": 0.337,
+      "val_accuracy": 0.3481,
+      "train_seconds": 122.32
+    },
+    {
+      "kernel": "linear",
+      "C": 0.5,
+      "val_macro_f1": 0.2941,
+      "val_accuracy": 0.2848,
+      "train_seconds": 116.37
+    },
+    {
+      "kernel": "linear",
+      "C": 2.0,
+      "val_macro_f1": 0.2941,
+      "val_accuracy": 0.2848,
+      "train_seconds": 112.89
+    }
+  ],
+  "test_samples": 316,
+  "model_size_mb": 35.32,
+  "inference_ms_per_image_features_extracted": 13.244,
+  "test_multiclass": {
+    "accuracy": 0.3924,
+    "macro_precision": 0.4161,
+    "macro_recall": 0.3827,
+    "macro_f1": 0.3896,
+    "weighted_f1": 0.3943,
+    "per_class": {
+      "defect_free": {
+        "precision": 0.4,
+        "recall": 0.5263,
+        "f1": 0.4545,
+        "support": 76
+      },
+      "needle_mark": {
+        "precision": 0.7692,
+        "recall": 0.5,
+        "f1": 0.6061,
+        "support": 60
+      },
+      "hole": {
+        "precision": 0.3108,
+        "recall": 0.3594,
+        "f1": 0.3333,
+        "support": 64
+      },
+      "missing_yarn": {
+        "precision": 0.303,
+        "recall": 0.3279,
+        "f1": 0.315,
+        "support": 61
+      },
+      "stain": {
+        "precision": 0.2973,
+        "recall": 0.2,
+        "f1": 0.2391,
+        "support": 55
+      }
+    }
+  },
+  "test_binary_defective": {
+    "accuracy": 0.6962,
+    "precision": 0.8333,
+    "recall": 0.75,
+    "f1": 0.7895
+  },
+  "confusion_matrix": {
+    "labels": [
+      "defect_free",
+      "needle_mark",
+      "hole",
+      "missing_yarn",
+      "stain"
+    ],
+    "matrix": [
+      [
+        40,
+        4,
+        15,
+        9,
+        8
+      ],
+      [
+        12,
+        30,
+        7,
+        7,
+        4
+      ],
+      [
+        19,
+        0,
+        23,
+        15,
+        7
+      ],
+      [
+        13,
+        1,
+        20,
+        20,
+        7
+      ],
+      [
+        16,
+        4,
+        9,
+        15,
+        11
+      ]
+    ]
+  }
+}

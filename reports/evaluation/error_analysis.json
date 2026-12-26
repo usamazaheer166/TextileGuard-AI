@@ -1,0 +1,97 @@
+{
+  "clean_images_with_false_alarms": 6,
+  "defective_images_completely_missed": 54,
+  "small_boxes_lt_1pct_total": 502,
+  "small_boxes_lt_1pct_missed": 196,
+  "small_box_miss_rate_pct": 39.0,
+  "sample_false_negatives": [
+    {
+      "filename": "IMG_20260505_224645_jpg.rf.362f6c053cce100ebbd808ff747e88ed.jpg",
+      "true_classes": "needle_mark",
+      "gt_boxes": 1
+    },
+    {
+      "filename": "IMG_20260505_225535_jpg.rf.ccdcd384656c7546656189971dd220f2.jpg",
+      "true_classes": "stain",
+      "gt_boxes": 1
+    },
+    {
+      "filename": "IMG_20260506_003226_jpg.rf.d88f9553dbae1dadf592dc79ca2bcc92.jpg",
+      "true_classes": "stain",
+      "gt_boxes": 1
+    },
+    {
+      "filename": "IMG_20260506_015600_jpg.rf.71718ea1a08584ff35daf41c908fdfee.jpg",
+      "true_classes": "missing_yarn",
+      "gt_boxes": 1
+    },
+    {
+      "filename": "IMG_20260506_015816_jpg.rf.a6042012dff05b0ae27419d241ce71c3.jpg",
+      "true_classes": "missing_yarn",
+      "gt_boxes": 1
+    },
+    {
+      "filename": "IMG_20260506_022355_jpg.rf.1861631a05e9735813d78d14a8125970.jpg",
+      "true_classes": "needle_mark",
+      "gt_boxes": 4
+    },
+    {
+      "filename": "IMG_20260506_023005_jpg.rf.17a631d70b3e4bd7caf28c837806d2cf.jpg",
+      "true_classes": "needle_mark",
+      "gt_boxes": 3
+    },
+    {
+      "filename": "IMG_20260714_152921_jpg.rf.8b1ca053e7e83990510437c9541a89f4.jpg",
+      "true_classes": "missing_yarn",
+      "gt_boxes": 1
+    },
+    {
+      "filename": "IMG_20260714_153527_jpg.rf.a239dd1f4061efbb98ad00f665dd5f3d.jpg",
+      "true_classes": "missing_yarn",
+      "gt_boxes": 1
+    },
+    {
+      "filename": "IMG_20260714_153701_jpg.rf.bffaf125dcdbb10f1a1ffed04ebad4ff.jpg",
+      "true_classes": "missing_yarn",
+      "gt_boxes": 1
+    }
+  ],
+  "sample_false_positives": [
+    {
+      "filename": "IMG_20260714_100710_jpg.rf.371949f77b64e0ace2400c31a9541081.jpg",
+      "pred_count": 1,
+      "top_class": "missing_yarn",
+      "top_conf": 0.226
+    },
+    {
+      "filename": "IMG_20260714_102055_jpg.rf.114fd0c03c253e53ca170659da8c2758.jpg",
+      "pred_count": 1,
+      "top_class": "hole",
+      "top_conf": 0.317
+    },
+    {
+      "filename": "IMG_20260714_102427_jpg.rf.096d50790516da4e1e4871673049f8f9.jpg",
+      "pred_count": 1,
+      "top_class": "hole",
+      "top_conf": 0.302
+    },
+    {
+      "filename": "IMG_20260803_101909_jpg.rf.141537b6a0fcee867e4ea415dc1010be.jpg",
+      "pred_count": 1,
+      "top_class": "hole",
+      "top_conf": 0.306
+    },
+    {
+      "filename": "IMG_20260505_232707_jpg.rf.94e67475949b849a87c75071f4ba3a02.jpg",
+      "pred_count": 1,
+      "top_class": "stain",
+      "top_conf": 0.568
+    },
+    {
+      "filename": "IMG_20260714_100651_jpg.rf.0562dea221e33b06c2ac92b21f37d43c.jpg",
+      "pred_count": 1,
+      "top_class": "missing_yarn",
+      "top_conf": 0.215
+    }
+  ]
+}

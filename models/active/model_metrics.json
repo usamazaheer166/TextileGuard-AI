@@ -1,0 +1,217 @@
+{
+  "generated_utc": "2026-12-18T11:04:37Z",
+  "model": "yolo11n",
+  "ultralytics": "8.4.246",
+  "torch": "2.14.1+cu130",
+  "seed": 42,
+  "imgsz": 640,
+  "classes": {
+    "0": "needle_mark",
+    "1": "hole",
+    "2": "missing_yarn",
+    "3": "stain"
+  },
+  "training": {
+    "tag": "yolo11n",
+    "weights": "yolo11n.pt",
+    "best": "/content/drive/MyDrive/TextileGuard_AI/checkpoints/stage2_v1/yolo11n/weights/best.pt",
+    "last": "/content/drive/MyDrive/TextileGuard_AI/checkpoints/stage2_v1/yolo11n/weights/last.pt",
+    "epochs_logged": 50,
+    "batch_used": 55,
+    "seconds_this_session": 1617,
+    "finished_utc": "2026-12-18T10:52:32Z"
+  },
+  "data": {
+    "clean_images": 2909,
+    "groups": 2445,
+    "splits": [
+      {
+        "split": "train",
+        "images": 2325,
+        "pct": 79.9,
+        "negatives": 609,
+        "groups": 1873,
+        "needle_mark_images": 440,
+        "needle_mark_instances": 2101,
+        "hole_images": 386,
+        "hole_instances": 483,
+        "missing_yarn_images": 492,
+        "missing_yarn_instances": 591,
+        "stain_images": 415,
+        "stain_instances": 677
+      },
+      {
+        "split": "val",
+        "images": 293,
+        "pct": 10.1,
+        "negatives": 76,
+        "groups": 287,
+        "needle_mark_images": 55,
+        "needle_mark_instances": 260,
+        "hole_images": 48,
+        "hole_instances": 60,
+        "missing_yarn_images": 62,
+        "missing_yarn_instances": 73,
+        "stain_images": 52,
+        "stain_instances": 83
+      },
+      {
+        "split": "test",
+        "images": 291,
+        "pct": 10.0,
+        "negatives": 76,
+        "groups": 285,
+        "needle_mark_images": 55,
+        "needle_mark_instances": 263,
+        "hole_images": 49,
+        "hole_instances": 59,
+        "missing_yarn_images": 62,
+        "missing_yarn_instances": 73,
+        "stain_images": 52,
+        "stain_instances": 85
+      }
+    ]
+  },
+  "review_gate": {
+    "rows": 64,
+    "decisions": {
+      "accept": 63,
+      "uncertain": 1
+    }
+  },
+  "model_selection": {
+    "criterion": "validation 0.1*mAP50+0.9*mAP50-95",
+    "candidates": {
+      "yolo11n": {
+        "precision": 0.5323045661836528,
+        "recall": 0.4435138504059729,
+        "map50": 0.40953728965764513,
+        "map50_95": 0.18558743907787323,
+        "fitness": 0.20798242413585044
+      }
+    }
+  },
+  "validation": {
+    "precision": 0.5323045661836528,
+    "recall": 0.4435138504059729,
+    "map50": 0.40953728965764513,
+    "map50_95": 0.18558743907787323,
+    "per_class": {
+      "needle_mark": {
+        "precision": 0.6221065997931385,
+        "recall": 0.35384615384615387,
+        "f1": 0.4511079594749923,
+        "ap50": 0.3762623095698248,
+        "ap50_95": 0.13170820514214127
+      },
+      "hole": {
+        "precision": 0.5344445732414187,
+        "recall": 0.6122989258587167,
+        "f1": 0.5707289178155888,
+        "ap50": 0.5428918076241057,
+        "ap50_95": 0.2418020758152934
+      },
+      "missing_yarn": {
+        "precision": 0.33655612890182746,
+        "recall": 0.2602739726027397,
+        "f1": 0.2935401564105192,
+        "ap50": 0.24245351357606312,
+        "ap50_95": 0.0925568963513737
+      },
+      "stain": {
+        "precision": 0.6361109627982268,
+        "recall": 0.5476363493162814,
+        "f1": 0.5885673096982507,
+        "ap50": 0.4765415278605869,
+        "ap50_95": 0.27628257900268455
+      }
+    }
+  },
+  "test": {
+    "precision": 0.5358481521150077,
+    "recall": 0.44472182961506646,
+    "map50": 0.4237963078843138,
+    "map50_95": 0.20985583158654858,
+    "per_class": {
+      "needle_mark": {
+        "precision": 0.45085870482139173,
+        "recall": 0.24714828897338403,
+        "f1": 0.31927748133172634,
+        "ap50": 0.24100708064570844,
+        "ap50_95": 0.08283417612536517
+      },
+      "hole": {
+        "precision": 0.6035085845186232,
+        "recall": 0.6440677966101694,
+        "f1": 0.6231288923801848,
+        "ap50": 0.5776350259888273,
+        "ap50_95": 0.29790213321627246
+      },
+      "missing_yarn": {
+        "precision": 0.3759536919146127,
+        "recall": 0.2876712328767123,
+        "f1": 0.3259403256791058,
+        "ap50": 0.26313486900930294,
+        "ap50_95": 0.09264615299536948
+      },
+      "stain": {
+        "precision": 0.7130716272054033,
+        "recall": 0.6,
+        "f1": 0.6516673842596321,
+        "ap50": 0.6134082558934166,
+        "ap50_95": 0.3660408640091873
+      }
+    }
+  },
+  "operating_point": {
+    "confidence": 0.2112112112112112,
+    "chosen_on": "validation F1 curve",
+    "test_counts": [
+      {
+        "cls": "needle_mark",
+        "tp": 65,
+        "fp": 80,
+        "fn": 198,
+        "precision_at_op": 0.4483,
+        "recall_at_op": 0.2471,
+        "f1_at_op": 0.3186
+      },
+      {
+        "cls": "hole",
+        "tp": 35,
+        "fp": 26,
+        "fn": 24,
+        "precision_at_op": 0.5738,
+        "recall_at_op": 0.5932,
+        "f1_at_op": 0.5833
+      },
+      {
+        "cls": "missing_yarn",
+        "tp": 22,
+        "fp": 46,
+        "fn": 51,
+        "precision_at_op": 0.3235,
+        "recall_at_op": 0.3014,
+        "f1_at_op": 0.3121
+      },
+      {
+        "cls": "stain",
+        "tp": 49,
+        "fp": 23,
+        "fn": 36,
+        "precision_at_op": 0.6806,
+        "recall_at_op": 0.5765,
+        "f1_at_op": 0.6242
+      },
+      {
+        "cls": "ALL",
+        "tp": 171,
+        "fp": 175,
+        "fn": 309,
+        "precision_at_op": 0.4942,
+        "recall_at_op": 0.3562,
+        "f1_at_op": 0.414
+      }
+    ]
+  }
+}
