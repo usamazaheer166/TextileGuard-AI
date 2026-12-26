@@ -1,0 +1,86 @@
+[
+  {
+    "chunk_id": "1f3a844bc8b9#c0",
+    "doc_id": "1f3a844bc8b9",
+    "source": "fabric_defect_taxonomy.md",
+    "section": "1. Needle Mark (`needle_mark`)",
+    "text": "# TextileGuard AI \u2014 Fabric Defect Taxonomy & Visual Inspection Guide\n\n## Overview\nThis knowledge base document describes the four fabric defect categories supported by the TextileGuard AI vision model trained on the FabriD V5 dataset (CC BY 4.0). It is an educational and operational guide for quality inspectors using TextileGuard AI and does not replace formal customer-specific acceptance agreements."
+  },
+  {
+    "chunk_id": "1f3a844bc8b9#c1",
+    "doc_id": "1f3a844bc8b9",
+    "source": "fabric_defect_taxonomy.md",
+    "section": "2. Hole (`hole`)",
+    "text": "guide for quality inspectors using TextileGuard AI and does not replace formal customer-specific acceptance agreements.\n## 1. Needle Mark (`needle_mark`)\n- **Visual appearance**: Small, often repeated pinholes, vertical/horizontal stitch-line indentations, or tight clusters of micro-punctures running along a wale or course direction.\n- **Common manufacturing causes**: Blunt, bent, or damaged knitting/sewing needles; incorrect needle gauge for fabric weight; excessive needle penetration force; improper presser-foot tension.\n- **Inspection characteristics**: Needle marks are typically the smallest bounding-box defects in FabriD V5 and frequently occur in closely spaced clusters. Because of their small spatial footprint at 640px input resolution, single-pass detectors have lower recall on faint or micro-scale needle marks. Human visual verification under raking light is recommended when needle marks are suspected.\n- **Corrective actions on the production floor**: Inspect and replace worn needles, verify needle-to-yarn compatibility, check tension springs, and isolate the affected fabric roll segment for secondary review."
+  },
+  {
+    "chunk_id": "1f3a844bc8b9#c2",
+    "doc_id": "1f3a844bc8b9",
+    "source": "fabric_defect_taxonomy.md",
+    "section": "3. Missing Yarn (`missing_yarn`)",
+    "text": "needle-to-yarn compatibility, check tension springs, and isolate the affected fabric roll segment for secondary review.\n## 2. Hole (`hole`)\n- **Visual appearance**: Localized complete perforation or rupture through the fabric structure where background light or contrasting surface shows through, often surrounded by frayed or broken yarn ends.\n- **Common manufacturing causes**: Mechanical snagging on loom/knitting parts, excessive yarn tension causing burst loops, cutting or sharp-edge abrasion during handling, chemical weakening, or severe needle damage.\n- **Inspection characteristics**: Holes present high visual contrast and clear structural disruption, making them one of the more reliably detected classes by object detection models. Even a single confirmed hole generally affects structural integrity and garment usability.\n- **Corrective actions on the production floor**: Flag roll location immediately, inspect guide rollers and take-down mechanisms for burrs or sharp edges, and evaluate whether the segment must be cut out or rejected."
+  },
+  {
+    "chunk_id": "1f3a844bc8b9#c3",
+    "doc_id": "1f3a844bc8b9",
+    "source": "fabric_defect_taxonomy.md",
+    "section": "4. Stain (`stain`)",
+    "text": "rollers and take-down mechanisms for burrs or sharp edges, and evaluate whether the segment must be cut out or rejected.\n## 3. Missing Yarn (`missing_yarn`)\n- **Visual appearance**: Elongated linear gaps, thin streaks, or ladder-like voids running along the warp or weft direction (or dropped wales/courses in knits) where an expected thread is absent or broken.\n- **Common manufacturing causes**: Broken warp or weft yarn not caught by stop-motion sensors, empty bobbin or creel feed interruption, knot slippage, or improper thread-up.\n- **Inspection characteristics**: Missing yarn defects often have extreme aspect ratios (very long and narrow) and low local contrast against textured or patterned weaves, making bounding-box localization challenging. Models may split a single long missing-yarn line into multiple short detections or miss low-contrast lines.\n- **Corrective actions on the production floor**: Check warp/weft stop-motion sensors, inspect yarn cones and tensioners, verify yarn tensile quality, and review the full width of the fabric roll for continuation of the linear defect."
+  },
+  {
+    "chunk_id": "1f3a844bc8b9#c4",
+    "doc_id": "1f3a844bc8b9",
+    "source": "fabric_defect_taxonomy.md",
+    "section": "4. Stain (`stain`)",
+    "text": "ioners, verify yarn tensile quality, and review the full width of the fabric roll for continuation of the linear defect.\n## 4. Stain (`stain`)\n- **Visual appearance**: Irregular discolored patches, spots, oil smears, dye blotches, or water-ring marks that alter local color or luminance without necessarily breaking the yarn structure.\n- **Common manufacturing causes**: Machine lubricant or oil drips from loom/knitting heads, stray dye or finishing chemical splashes, dirty handling rollers, improper storage, or condensation marks.\n- **Inspection characteristics**: Stains vary widely in size, shape, and edge sharpness. Dark oil stains on light fabrics yield high model confidence, whereas faint or color-matched stains on dark/patterned fabrics can reduce sensitivity.\n- **Corrective actions on the production floor**: Check overhead lubrication points and drip trays, verify clean handling procedures, and evaluate whether spot-cleaning or re-scouring can salvage the fabric before rejection."
+  },
+  {
+    "chunk_id": "8ec93b7cab3f#c0",
+    "doc_id": "8ec93b7cab3f",
+    "source": "model_limitations_and_imaging.md",
+    "section": "Training Data Lineage",
+    "text": "# TextileGuard AI \u2014 Model Limitations, Dataset Lineage & Best Practices"
+  },
+  {
+    "chunk_id": "8ec93b7cab3f#c1",
+    "doc_id": "8ec93b7cab3f",
+    "source": "model_limitations_and_imaging.md",
+    "section": "Known Operational Limitations",
+    "text": "## Training Data Lineage\n- **Primary Dataset**: FabriD V5 (Roboflow Universe v10, CC BY 4.0 license). Contains 3,166 raw annotated images across 4 defect classes (`needle_mark`, `hole`, `missing_yarn`, `stain`) plus defect-free fabric samples.\n- **Leakage Prevention**: During TextileGuard AI's dataset audit, cross-split leakage of related source images was detected in the original Roboflow split. All TextileGuard AI training and evaluation splits are rebuilt at the source-image and perceptual-hash cluster level (80% train / 10% validation / 10% untouched held-out test) with zero cross-split cluster overlap.\n- **External Validation Dataset**: DME Fabric (`20250129_Fabric_defects`, 97 classification-only images across 5 folders: `broken thread`, `damage`, `holes`, `non defective`, `Stain`). Because DME Fabric has no bounding boxes and uses a different taxonomy, it is **never merged** into detection training; it is reserved strictly as an independent external cross-domain validation benchmark."
+  },
+  {
+    "chunk_id": "8ec93b7cab3f#c2",
+    "doc_id": "8ec93b7cab3f",
+    "source": "model_limitations_and_imaging.md",
+    "section": "Known Operational Limitations",
+    "text": "merged** into detection training; it is reserved strictly as an independent external cross-domain validation benchmark.\n## Known Operational Limitations\n1. **Small-Object Sensitivity**: Tiny needle marks and narrow missing-yarn threads occupy less than 1% of the image area and are more frequently missed than larger holes or high-contrast stains.\n2. **Domain Shift**: Camera distance, uneven factory lighting, patterned/printed textiles, and fabrics unseen in FabriD V5 can degrade detection recall or produce false alarms.\n3. **Imaging Best Practices for Operators**:\n   - Capture fabric flat and taut under uniform diffuse lighting without strong glare or shadows.\n   - Maintain consistent camera-to-fabric working distance so individual yarns remain crisp.\n   - Avoid motion blur and heavy JPEG compression artifacts.\n4. **Classical vs. Deep Learning Trade-offs**:\n   - Classical HOG + SVM provides an interpretable image-level baseline useful for binary/multiclass sanity checks but cannot localize defect bounding boxes and struggles with spatially tiny defects.\n   - YOLO11 object detection provides real-time bounding-box localization across multiple simultaneous defects per image and exports cleanly to ONNX Runtime for fast CPU deployment."
+  },
+  {
+    "chunk_id": "36645d62666b#c0",
+    "doc_id": "36645d62666b",
+    "source": "quality_decision_policy.md",
+    "section": "Default Severity Classification (Configurable)",
+    "text": "# TextileGuard AI \u2014 Quality Decision Support & Escalation Policy\n\n## Purpose\nTextileGuard AI provides a transparent, **project-defined configurable decision-support engine** with three possible recommendations: **PASS**, **REVIEW**, and **REJECT**.\n\n> **Important disclaimer**: These thresholds and rules are configurable project defaults for academic demonstration and decision-support workflows. They do **not** represent universal textile-industry standards (such as customer-specific 4-point or 10-point inspection contracts) and do not certify fabric as defect-free."
+  },
+  {
+    "chunk_id": "36645d62666b#c1",
+    "doc_id": "36645d62666b",
+    "source": "quality_decision_policy.md",
+    "section": "Uncertainty & Human-in-the-Loop Escalation",
+    "text": "standards (such as customer-specific 4-point or 10-point inspection contracts) and do not certify fabric as defect-free.\n## Default Severity Classification (Configurable)\n1. **High-Severity Structural Defects**:\n   - `hole`: Structural breach in fabric continuity. A single high-confidence detection (`confidence >= 0.45`) triggers **REJECT** by default; lower-confidence detections (`< 0.45`) trigger **REVIEW** for human verification.\n2. **Medium-Severity Linear / Surface Defects**:\n   - `missing_yarn` and `stain`: A single moderate-confidence detection triggers **REVIEW**. Multiple detections (`>= 3` total defects or `>= 2` high-confidence detections) escalate to **REJECT**.\n3. **Fine / Clustered Defects**:\n   - `needle_mark`: Because needle marks often appear in clusters and small marks have higher model uncertainty, 1\u20133 moderate detections trigger **REVIEW**, while high-density clusters (`>= 5` detections or high-confidence severity score above threshold) escalate to **REJECT**."
+  },
+  {
+    "chunk_id": "36645d62666b#c2",
+    "doc_id": "36645d62666b",
+    "source": "quality_decision_policy.md",
+    "section": "Interpreting Confidence Scores",
+    "text": "hile high-density clusters (`>= 5` detections or high-confidence severity score above threshold) escalate to **REJECT**.\n## Uncertainty & Human-in-the-Loop Escalation\n- Any detection whose confidence lies in the uncertainty band (`default_threshold` up to `default_threshold + 0.12`) is flagged as **borderline uncertainty**, automatically routing the inspection to **REVIEW** even if counts are low.\n- **Zero detections** produces a **PASS** recommendation *only* as \"No defects detected at the configured confidence threshold \u2014 routine sampling verification still applies,\" never as a guarantee of zero defects.\n- Quality operators can inspect the annotated image, add notes, and **manually override** any recommendation (`PASS`, `REVIEW`, or `REJECT`) with a logged override reason for full auditability."
+  },
+  {
+    "chunk_id": "36645d62666b#c3",
+    "doc_id": "36645d62666b",
+    "source": "quality_decision_policy.md",
+    "section": "Interpreting Confidence Scores",
+    "text": "ually override** any recommendation (`PASS`, `REVIEW`, or `REJECT`) with a logged override reason for full auditability.\n## Interpreting Confidence Scores\n- A confidence score (0%\u2013100%) represents the object detector's internal score for an individual candidate bounding box, **not** the overall accuracy of the model and **not** a calibrated probability of fabric defectiveness.\n- Increasing the confidence threshold reduces false positives (false alarms) but increases false negatives (missed defects). Lowering the threshold catches more subtle defects at the cost of extra human review load."
+  }
+]

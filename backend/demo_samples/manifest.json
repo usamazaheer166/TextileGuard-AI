@@ -1,0 +1,37 @@
+[
+  {
+    "id": "defect_free",
+    "filename": "sample_clean.jpg",
+    "title": "Clean Defect-Free Fabric",
+    "expected_class": "defect_free",
+    "detections_preview": 0
+  },
+  {
+    "id": "stain",
+    "filename": "sample_stain.jpg",
+    "title": "Oil / Dye Stain Sample",
+    "expected_class": "stain",
+    "detections_preview": 6
+  },
+  {
+    "id": "missing_yarn",
+    "filename": "sample_missing_yarn.jpg",
+    "title": "Missing Yarn Streak Sample",
+    "expected_class": "missing_yarn",
+    "detections_preview": 1
+  },
+  {
+    "id": "hole",
+    "filename": "sample_hole.jpg",
+    "title": "Structural Hole Sample",
+    "expected_class": "hole",
+    "detections_preview": 2
+  },
+  {
+    "id": "needle_mark",
+    "filename": "sample_needle_mark.jpg",
+    "title": "Clustered Needle Mark Sample",
+    "expected_class": "needle_mark",
+    "detections_preview": 16
+  }
+]
