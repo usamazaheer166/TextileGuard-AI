@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: textileguard
+      POSTGRES_USER: textileguard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-textileguard_dev_pw}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U textileguard"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      DATABASE_URL: postgresql+psycopg://textileguard:${POSTGRES_PASSWORD:-textileguard_dev_pw}@postgres:5432/textileguard
+      SECRET_KEY: ${SECRET_KEY:-change-me-to-a-32-char-random-secret-key-for-docker}
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      MODEL_DIR: /app/models/active
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      - uploads:/app/backend/data/storage
+      - kb_data:/app/knowledge_base
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:
+  uploads:
+  kb_data:

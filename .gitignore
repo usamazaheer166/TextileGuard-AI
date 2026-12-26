@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mplcache/
+.ultralytics/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Environment & Local State
+.env
+backend/data/
+*.db
+*.sqlite3
+
+# Large Prepared Dataset & Temporary Training Runs
+data/prepared_fabrid_yolo/
+ml/training/runs/
+ml/training/yolo11n.pt
+
+# OS
+.DS_Store
+Thumbs.db
