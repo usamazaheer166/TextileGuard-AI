@@ -1,0 +1,994 @@
+{
+  "dataset": "DME Fabric (20250129_Fabric_defects)",
+  "annotation_type": "image_level_classification_folders_only",
+  "has_bounding_boxes": false,
+  "has_segmentation_masks": false,
+  "total_images": 97,
+  "corrupted_images": 0,
+  "corrupted_details": [],
+  "class_distribution": {
+    "broken thread": 20,
+    "damage": 20,
+    "holes": 20,
+    "non defective": 17,
+    "Stain": 20
+  },
+  "dimensions_distribution": {
+    "1920x1080": 97
+  },
+  "exact_duplicate_groups": 0,
+  "near_duplicate_pairs_hamming_le_4": 0,
+  "integration_decision": "DO NOT MERGE into FabriD V5 detection training. DME Fabric contains only 97 images, lacks bounding-box/polygon localization annotations, uses a partially incompatible taxonomy ('broken thread' and 'damage' have no 1:1 FabriD mapping), and comes from a different webcam domain. Use DME Fabric strictly as an independent external cross-domain validation benchmark (binary defective vs non-defective + mapped hole/stain subset).",
+  "records": [
+    {
+      "rel_path": "broken thread\\WIN_20240720_13_07_16_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240720_13_07_16_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "3c0e02aa2da047df551d1e369c6562db",
+      "dhash": "60a098d89050a0a0"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240720_13_19_09_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240720_13_19_09_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "08ff455c2124cb1c13e4bc67d4f8747c",
+      "dhash": "686ac6b434b2c293"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240720_13_19_39_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240720_13_19_39_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "8dbdad5b2c3d66f4990787f90203beea",
+      "dhash": "9850704084d8da91"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240729_12_22_33_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240729_12_22_33_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "37b51cfdba3f5a1ca0fca75fcd3b7ddf",
+      "dhash": "c850e9c8e2e06950"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240729_12_23_09_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240729_12_23_09_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "609f2a2a5eb289716a849590a7a20950",
+      "dhash": "acd4e89c7eb466e8"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240729_12_25_17_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240729_12_25_17_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "ab711f3edacdc99596107e9551add09c",
+      "dhash": "60d0d8c8c48482c4"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240729_12_43_21_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240729_12_43_21_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "314a07c6314df66c1d6df9787871240a",
+      "dhash": "94c4c848d8d8783c"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240729_12_46_15_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240729_12_46_15_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "b18268fa9acf24abc392b012ac18f0fa",
+      "dhash": "f8dc50e292d4c1c0"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240729_12_47_35_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240729_12_47_35_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "3611d192c92dc17d740c077f49158efd",
+      "dhash": "c9e9616a65a6b3f4"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240801_18_48_21_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240801_18_48_21_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "3986c0d74410d454a73cc8b7cf01b56b",
+      "dhash": "634b5959c3339b43"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240801_19_15_27_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240801_19_15_27_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "0a4a7cafcdbb29318d26448b9bd820e0",
+      "dhash": "e238b41c8d562aa0"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240802_21_04_50_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240802_21_04_50_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "757b50845fdf11eeed76c3b88f030bf4",
+      "dhash": "b797939b985a4aca"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240802_21_08_16_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240802_21_08_16_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "bd17970ac496ac54a5953ceab1eae311",
+      "dhash": "ccdd5d7873faa899"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240802_21_09_57_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240802_21_09_57_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "ec5a3df3ddd560e3fab9af40aecb6935",
+      "dhash": "6b56642481cdc6b9"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240802_21_12_54_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240802_21_12_54_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "ae9b5320cfb854183050a6e6e8e6cd3b",
+      "dhash": "4990c362a55a3416"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240802_21_15_44_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240802_21_15_44_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "16d4a0f1fde88507bb412676eaa5fcdf",
+      "dhash": "c8e8a4a6c282a1e8"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240802_21_15_53_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240802_21_15_53_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "63b6d6c8f68eccb30e81bb9084fb2cc7",
+      "dhash": "c8b480b0808090c8"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240802_21_18_21_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240802_21_18_21_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "1b6c01cb26c26fc2cbb1f38d9ec8af89",
+      "dhash": "9a1a9a8a8d4890b2"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240802_21_18_28_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240802_21_18_28_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "72a7ba38df5a4425b249643ba67efccb",
+      "dhash": "d4a0f5ade5989c4c"
+    },
+    {
+      "rel_path": "broken thread\\WIN_20240802_21_18_35_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\broken thread\\WIN_20240802_21_18_35_Pro.jpg",
+      "dme_class": "broken thread",
+      "mapped_fabrid_class": "unmapped_broken_thread",
+      "width": 1920,
+      "height": 1080,
+      "md5": "9cbc4130fac3e8b5bd7d2591c64b50da",
+      "dhash": "70306a2a68cd5cf0"
+    },
+    {
+      "rel_path": "damage\\WIN_20240720_13_11_51_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240720_13_11_51_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "8a8f1c5a9579cf20f76cd24a02991eee",
+      "dhash": "ec6832189888caa6"
+    },
+    {
+      "rel_path": "damage\\WIN_20240729_12_29_35_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240729_12_29_35_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "998a990c12aead2f7f021dfef68d2002",
+      "dhash": "0a2b290caea38387"
+    },
+    {
+      "rel_path": "damage\\WIN_20240729_12_39_13_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240729_12_39_13_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "67a2021d428155cd35544ad58aab59e0",
+      "dhash": "0c84e6bccecca693"
+    },
+    {
+      "rel_path": "damage\\WIN_20240729_12_39_55_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240729_12_39_55_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "f7eca99513d732db3148b19ea3be936b",
+      "dhash": "2a0a9a8a8b829391"
+    },
+    {
+      "rel_path": "damage\\WIN_20240729_12_47_39_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240729_12_47_39_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "83029cd02d7c002b47215dbf8dfab1f2",
+      "dhash": "ae9b3a68685ab4b2"
+    },
+    {
+      "rel_path": "damage\\WIN_20240729_12_55_20_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240729_12_55_20_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "0e4621d9f214b88377fdd2a50442d2aa",
+      "dhash": "a038341a8ac9c8e8"
+    },
+    {
+      "rel_path": "damage\\WIN_20240729_12_59_31_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240729_12_59_31_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "ab044f7904badc0971780e2a8909d76a",
+      "dhash": "62982791aa31885c"
+    },
+    {
+      "rel_path": "damage\\WIN_20240801_18_38_42_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240801_18_38_42_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "1f148ca18c727207bb3530acca1b8798",
+      "dhash": "4e3a6adaf3b2b7e6"
+    },
+    {
+      "rel_path": "damage\\WIN_20240801_18_41_31_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240801_18_41_31_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "9a03719754fae1346e0688c6993b5b54",
+      "dhash": "1c20c98c8c095806"
+    },
+    {
+      "rel_path": "damage\\WIN_20240801_18_48_37_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240801_18_48_37_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "a63710884546e7d902fb98408ed7e74f",
+      "dhash": "c7c547c3a7038282"
+    },
+    {
+      "rel_path": "damage\\WIN_20240801_18_50_28_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240801_18_50_28_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "ddd659b0d8fa1a641f32e23bbda00cee",
+      "dhash": "e0e1e1e1eb5171b1"
+    },
+    {
+      "rel_path": "damage\\WIN_20240801_18_51_48_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240801_18_51_48_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "98a9d1bae6bd03112a9931a94fac2911",
+      "dhash": "fc561a9d8dcd4583"
+    },
+    {
+      "rel_path": "damage\\WIN_20240801_18_54_54_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240801_18_54_54_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "33a3afcbdf3a94badd29bfa53fed33f4",
+      "dhash": "cece8e8e8f8f2573"
+    },
+    {
+      "rel_path": "damage\\WIN_20240801_19_14_45_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240801_19_14_45_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "af1002a12f422296cbb9b50906fc301f",
+      "dhash": "bb630b0109120200"
+    },
+    {
+      "rel_path": "damage\\WIN_20240802_21_07_18_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240802_21_07_18_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "e35de880491e5bd2815dad86f52e65d2",
+      "dhash": "b6e2c3cdd49eaaab"
+    },
+    {
+      "rel_path": "damage\\WIN_20240802_21_09_48_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240802_21_09_48_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "0b1c311cc98f6ca7edf0bcf7f2a262e7",
+      "dhash": "c787d3c2c75d2d64"
+    },
+    {
+      "rel_path": "damage\\WIN_20240802_21_12_21_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240802_21_12_21_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "b6017f97f2967c1c08fd8ddec610828c",
+      "dhash": "c68c4d8933cf3ef8"
+    },
+    {
+      "rel_path": "damage\\WIN_20240802_21_13_39_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240802_21_13_39_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "37c09696d314a67a79ad8fbd872cb64f",
+      "dhash": "2f8ba795ce8ea97d"
+    },
+    {
+      "rel_path": "damage\\WIN_20240802_21_15_21_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240802_21_15_21_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "5e7d8fa5edcdc86f3309eed84e92f43d",
+      "dhash": "67831b3b2824361a"
+    },
+    {
+      "rel_path": "damage\\WIN_20240802_21_18_02_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\damage\\WIN_20240802_21_18_02_Pro.jpg",
+      "dme_class": "damage",
+      "mapped_fabrid_class": "unmapped_damage",
+      "width": 1920,
+      "height": 1080,
+      "md5": "ee97467cbf96ae557e9914006c2ca1d6",
+      "dhash": "919d99381f151c2c"
+    },
+    {
+      "rel_path": "holes\\WIN_20240720_12_47_06_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240720_12_47_06_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "d2b86815219ddc5eaa8271a44f6078e6",
+      "dhash": "f8d9ece6e6e3e3d1"
+    },
+    {
+      "rel_path": "holes\\WIN_20240720_12_50_30_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240720_12_50_30_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "0676e73731cc312f45518389556be3ff",
+      "dhash": "f0e0b091c1c38381"
+    },
+    {
+      "rel_path": "holes\\WIN_20240720_13_02_10_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240720_13_02_10_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "4fdcbd028b8a591db5dd3296a106bc52",
+      "dhash": "fcdccee7e3f3f7cf"
+    },
+    {
+      "rel_path": "holes\\WIN_20240720_13_03_28_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240720_13_03_28_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "0c2331a1e4cdefff55d1096d258a2c34",
+      "dhash": "e0e1a1f2b3a13985"
+    },
+    {
+      "rel_path": "holes\\WIN_20240720_13_03_58_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240720_13_03_58_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "e4877fd3e12dee3407a32d75e29ce554",
+      "dhash": "ceeec69a98989c9d"
+    },
+    {
+      "rel_path": "holes\\WIN_20240720_13_06_39_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240720_13_06_39_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "70d768f5c929aae76fcf0fbf8e882bb4",
+      "dhash": "d4b8393828283060"
+    },
+    {
+      "rel_path": "holes\\WIN_20240720_13_13_34_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240720_13_13_34_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "77f59553a9ead9b57c154493fcaa7fe7",
+      "dhash": "9090b9766e0e8eae"
+    },
+    {
+      "rel_path": "holes\\WIN_20240729_12_25_05_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240729_12_25_05_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "46f4824d3745c5a67d41592fe0f42f78",
+      "dhash": "71f1d5b88c1c0c1c"
+    },
+    {
+      "rel_path": "holes\\WIN_20240729_12_35_48_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240729_12_35_48_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "8c15255a419b6b4654bc80a06a8b2cdb",
+      "dhash": "e8e2aca0a999b5f4"
+    },
+    {
+      "rel_path": "holes\\WIN_20240729_12_35_52_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240729_12_35_52_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "c32a8b803e6414f5076c16d00cd63b54",
+      "dhash": "e04061642832c492"
+    },
+    {
+      "rel_path": "holes\\WIN_20240729_12_42_08_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240729_12_42_08_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "59b0514f94f88c71e280c7e30d18cea1",
+      "dhash": "f0f8ccc4c6a6e0f0"
+    },
+    {
+      "rel_path": "holes\\WIN_20240729_12_42_48_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240729_12_42_48_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "16e67ad411d5eae346fb1b0468acf5a9",
+      "dhash": "f4741f13130382e2"
+    },
+    {
+      "rel_path": "holes\\WIN_20240729_12_47_00_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240729_12_47_00_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "035f300cbb767043807dc8cf5bc31f87",
+      "dhash": "94404e8e85908caa"
+    },
+    {
+      "rel_path": "holes\\WIN_20240729_12_52_28_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240729_12_52_28_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "2f7cf09d8c51f2525abafee968a68787",
+      "dhash": "888a981c30222240"
+    },
+    {
+      "rel_path": "holes\\WIN_20240729_12_54_51_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240729_12_54_51_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "3052172fd282c9e6eb700e3a1f6191cd",
+      "dhash": "c4f4f4f4741682e0"
+    },
+    {
+      "rel_path": "holes\\WIN_20240729_12_55_06_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240729_12_55_06_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "772e92b15675821ff4fc4201d384a5cb",
+      "dhash": "cc5c5a1098c82414"
+    },
+    {
+      "rel_path": "holes\\WIN_20240801_18_49_11_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240801_18_49_11_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "2ecb4c8e2f7c023cf17fce7025ceb981",
+      "dhash": "31b59a9cc9e1b258"
+    },
+    {
+      "rel_path": "holes\\WIN_20240801_18_50_43_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240801_18_50_43_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "1e48527dd064ee93150d1529b4ef9c7e",
+      "dhash": "a763f6d3d626b696"
+    },
+    {
+      "rel_path": "holes\\WIN_20240801_19_09_43_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240801_19_09_43_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "d058c0e9cbe82a45ee4a7125204f86a9",
+      "dhash": "a1a12121a1b99911"
+    },
+    {
+      "rel_path": "holes\\WIN_20240802_21_03_09_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\holes\\WIN_20240802_21_03_09_Pro.jpg",
+      "dme_class": "holes",
+      "mapped_fabrid_class": "hole",
+      "width": 1920,
+      "height": 1080,
+      "md5": "d87d0872a258fcca8a9624f64ca61192",
+      "dhash": "0f0f0f0f0f0f0e0e"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240729_12_48_19_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240729_12_48_19_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "183bdeb18512a423a9865e47788f6463",
+      "dhash": "22188814a18c8c92"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240729_12_48_31_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240729_12_48_31_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "5314bf720214fa68ef17d84ffb2a09b4",
+      "dhash": "1d18716971f5579a"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240729_12_53_34_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240729_12_53_34_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "6ca718c78789b50a805234c1d6a94e3f",
+      "dhash": "9d9ddcdeded6c7cf"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240801_18_40_06_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240801_18_40_06_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "b05af18e48c4cf859e4dbf6bae8fc707",
+      "dhash": "a121c1a129a1b0b0"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240801_18_54_11_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240801_18_54_11_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "186dd1509e554772edc4f6e9613d4ef7",
+      "dhash": "54566279309488ad"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240801_19_10_15_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240801_19_10_15_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "44ad00feb7dcf981000f576ccbba9e99",
+      "dhash": "77f8fafad8fcfab4"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240801_19_13_32_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240801_19_13_32_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "990401310d42062b7822c9927849d29b",
+      "dhash": "4424b192a469b294"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240802_21_04_59_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240802_21_04_59_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "85889d3868beae07f672e316e4bb3407",
+      "dhash": "eab1a9a4aab1b4e0"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240802_21_13_12_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240802_21_13_12_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "0818a79e4fe20e9bcae1c8ba3c4de205",
+      "dhash": "90c49098a88890d8"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240802_21_14_10_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240802_21_14_10_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "9b608929f3342e44f9107b7031fc311d",
+      "dhash": "8835949afad8bdf6"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240802_21_14_43_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240802_21_14_43_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "340475e100df7e2cb4c3b06af53077b9",
+      "dhash": "c8e0f074c0d0e8e8"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240802_21_18_39_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240802_21_18_39_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "350c542c4ae21ceafcdc146e10ef6539",
+      "dhash": "c080143866c4d4e4"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240802_21_25_52_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240802_21_25_52_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "7ba9b27e1047d3c456cb74dcbc1db280",
+      "dhash": "53a56a4dad5317ac"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240802_21_28_37_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240802_21_28_37_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "b2a2fb239f63d0db0a67bf2ef39d582b",
+      "dhash": "988c412852023ee8"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240802_21_28_41_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240802_21_28_41_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "f971c1f6c3e01581d1145e60bb4cbb43",
+      "dhash": "ca9894220c0e9690"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240802_21_31_18_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240802_21_31_18_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "3a6f6c0f11aaaf437122fe41641c18e2",
+      "dhash": "c181ab95aab8b4b8"
+    },
+    {
+      "rel_path": "non defective\\WIN_20240802_21_33_19_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\non defective\\WIN_20240802_21_33_19_Pro.jpg",
+      "dme_class": "non defective",
+      "mapped_fabrid_class": "defect_free",
+      "width": 1920,
+      "height": 1080,
+      "md5": "3d22b59ef9857d2de631b5809795c8c7",
+      "dhash": "d5d74261a4a2a4c3"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240720_12_40_17_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240720_12_40_17_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "7209f6f8548d98b5fb96261825d93bd7",
+      "dhash": "acdecfcfaf6fdfef"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240720_12_47_25_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240720_12_47_25_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "6f62e21b2eb210c813062017ff7bb1bf",
+      "dhash": "efe7eefeffd74f46"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240720_13_00_13_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240720_13_00_13_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "d3a7f70af48b1725ca3bbf66dd4ae675",
+      "dhash": "707c767876756b43"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240720_13_10_48_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240720_13_10_48_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "9d6d80d40a0001e253bb5d916c7b2bca",
+      "dhash": "ac3c7e7cfcfc7c38"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240720_13_12_36_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240720_13_12_36_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "c87c46d2dfc2e67a61ace03de5eaaf6f",
+      "dhash": "18080818383830a0"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240729_12_26_54_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240729_12_26_54_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "fc184fd82261dc58843a8c683b337e2d",
+      "dhash": "e1e1e6c3c4c5ceef"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240729_12_28_03_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240729_12_28_03_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "35345644b8a11a67c2ef0661e9a12033",
+      "dhash": "a028107892d2dbd1"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240729_12_33_32_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240729_12_33_32_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "991dbbae6635abebebbcfdd7926ed516",
+      "dhash": "61f1f978f8b0d050"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240729_12_34_10_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240729_12_34_10_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "d9b933b0655a87399449e2f58b2b5416",
+      "dhash": "fd9c8e1c7ee69e9e"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240729_12_44_01_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240729_12_44_01_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "725f662ecaa534f0f5c35718f7cd12d9",
+      "dhash": "c18101838e9830e4"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240801_18_43_05_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240801_18_43_05_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "7a067e268b9535d7b24844f2ee5f110f",
+      "dhash": "1c0e0c9c2e1c9c0e"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240801_18_45_51_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240801_18_45_51_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "1e2a82782d8396684d13fca4e50b5864",
+      "dhash": "2e140c1c1c1c0e0e"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240801_19_08_14_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240801_19_08_14_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "540256d75f38cc50a881842135155a04",
+      "dhash": "3a7a7979717068a0"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240801_19_12_34_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240801_19_12_34_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "8c16b61fa25c7a0b4031679854bc4a41",
+      "dhash": "fcf8f8f8fcbc38f4"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240801_19_18_24_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240801_19_18_24_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "00f3ed3d7a70d8b00df293df61532a02",
+      "dhash": "f9bd7f7f3f3f3f1f"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240801_19_18_44_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240801_19_18_44_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "58aebdff9d2aaad911005d9e717e30ce",
+      "dhash": "36261e1f876f2e3a"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240802_21_02_27_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240802_21_02_27_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "a42d1e4aa9b2d45d98495e248960cf8c",
+      "dhash": "d0983818989c8cc4"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240802_21_10_43_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240802_21_10_43_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "a4356035a8da956cf8c43ccd508ac062",
+      "dhash": "098898990948d498"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240802_21_15_09_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240802_21_15_09_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "60b441a65be1c9b6499417635ef14980",
+      "dhash": "30340e4381068680"
+    },
+    {
+      "rel_path": "Stain\\WIN_20240802_21_22_35_Pro.jpg",
+      "abs_path": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\_extracted\\dme_fabric\\20250129_Fabric_defects\\Dataset\\Stain\\WIN_20240802_21_22_35_Pro.jpg",
+      "dme_class": "Stain",
+      "mapped_fabrid_class": "stain",
+      "width": 1920,
+      "height": 1080,
+      "md5": "cf2260a51d3d14f8815d25a57514c067",
+      "dhash": "0a4c7c3c4a929090"
+    }
+  ]
+}

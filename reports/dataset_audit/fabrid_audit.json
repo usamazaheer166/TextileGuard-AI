@@ -1,0 +1,133 @@
+{
+  "dataset": "FabriD V5 (Roboflow v10 \u2014 CC BY 4.0)",
+  "source_url": "https://universe.roboflow.com/sabbir-ahmed-rony-s-workspace/febric-defect-detection-and-segm/dataset/10",
+  "license": "CC BY 4.0",
+  "original_data_folder_counts": {
+    "Defect Free": 802,
+    "Hole Defect": 582,
+    "Missing Yarn Defect": 663,
+    "Needle Mark Defect": 575,
+    "Stain Defect": 544
+  },
+  "raw_annotated_total": 3166,
+  "raw_split_counts": {
+    "train": 2216,
+    "valid": 475,
+    "test": 475
+  },
+  "corrupted_images": 0,
+  "missing_labels": 0,
+  "label_conversion_stats": {
+    "polygon_lines": 5218,
+    "bbox_lines": 2,
+    "invalid_lines": 0,
+    "clamped_coords": 0,
+    "degenerate_boxes": 0
+  },
+  "dimensions_distribution": {
+    "640x480": 1405,
+    "640x640": 583,
+    "480x640": 524,
+    "360x640": 379,
+    "640x360": 269,
+    "577x640": 1,
+    "579x640": 1,
+    "565x640": 1,
+    "534x640": 1,
+    "640x535": 1
+  },
+  "exact_md5_duplicates_found": 0,
+  "near_duplicate_pairs_hamming_le_3": 2838,
+  "exact_or_zero_dhash_duplicates_removed": 35,
+  "raw_roboflow_leaked_clusters_across_splits": 36,
+  "clean_images_total": 3131,
+  "unique_source_clusters": 2770,
+  "cross_split_leakage_after_resplit": 0,
+  "split_stats": {
+    "train": {
+      "images": 2499,
+      "pct": 79.81,
+      "unique_clusters": 2191,
+      "negative_images": 635,
+      "defective_images": 1864,
+      "class_image_counts": {
+        "stain": 454,
+        "missing_yarn": 571,
+        "needle_mark": 455,
+        "hole": 446
+      },
+      "class_instance_counts": {
+        "stain": 713,
+        "missing_yarn": 689,
+        "needle_mark": 2071,
+        "hole": 546
+      }
+    },
+    "val": {
+      "images": 316,
+      "pct": 10.09,
+      "unique_clusters": 299,
+      "negative_images": 77,
+      "defective_images": 239,
+      "class_image_counts": {
+        "stain": 56,
+        "missing_yarn": 71,
+        "needle_mark": 54,
+        "hole": 68
+      },
+      "class_instance_counts": {
+        "stain": 93,
+        "missing_yarn": 82,
+        "needle_mark": 259,
+        "hole": 88
+      }
+    },
+    "test": {
+      "images": 316,
+      "pct": 10.09,
+      "unique_clusters": 280,
+      "negative_images": 76,
+      "defective_images": 240,
+      "class_image_counts": {
+        "needle_mark": 60,
+        "stain": 55,
+        "missing_yarn": 72,
+        "hole": 64
+      },
+      "class_instance_counts": {
+        "needle_mark": 381,
+        "stain": 92,
+        "missing_yarn": 88,
+        "hole": 83
+      }
+    }
+  },
+  "bbox_area_summary": {
+    "stain": {
+      "count": 898,
+      "median_area_pct": 1.124,
+      "p10_area_pct": 0.175,
+      "p90_area_pct": 7.889
+    },
+    "missing_yarn": {
+      "count": 859,
+      "median_area_pct": 4.126,
+      "p10_area_pct": 0.519,
+      "p90_area_pct": 22.807
+    },
+    "needle_mark": {
+      "count": 2711,
+      "median_area_pct": 0.015,
+      "p10_area_pct": 0.007,
+      "p90_area_pct": 0.071
+    },
+    "hole": {
+      "count": 717,
+      "median_area_pct": 0.311,
+      "p10_area_pct": 0.07,
+      "p90_area_pct": 1.789
+    }
+  },
+  "prepared_dataset_dir": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\TextileGuard-AI\\data\\prepared_fabrid_yolo",
+  "manifest_csv": "C:\\Users\\SHUAIB LAPTOP\\Downloads\\Data\\Textile_Gaurd Project\\TextileGuard-AI\\data\\prepared_fabrid_yolo\\split_manifest.csv"
+}
