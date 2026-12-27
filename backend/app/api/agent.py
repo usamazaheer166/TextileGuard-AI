@@ -1,16 +1,18 @@
 from __future__ import annotations
 
 import uuid
+from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from agent import LLMProvider, TextileStyleGuideAgent
 from agent.tools.registry import TOOL_SPECS_METADATA
 
-from ..core.config import get_settings
+from ..core.config import PROJECT_ROOT, get_settings
 from ..core.security import utcnow
 from ..db.session import get_db
 from ..models import AgentConversation, AgentMessage, BatchJob, Inspection, Report, User
@@ -20,9 +22,51 @@ from ..services.activity import log_activity
 from ..services.images import ImageError, load_image
 from ..services.inspections import run_inspection, to_out
 from ..services.storage import get_storage
-from .deps import get_current_user
+from .deps import get_current_user, require_admin
 
 router = APIRouter(prefix="/agent", tags=["agent"])
+
+
+class ProviderConfigIn(BaseModel):
+    llm_provider: str = Field("auto", pattern="^(auto|gemini|openai|local_grounded)$")
+    gemini_api_key: str | None = Field(default=None, max_length=256)
+    gemini_model: str = Field("gemini-3.5-flash-lite", min_length=3, max_length=64)
+    openai_api_key: str | None = Field(default=None, max_length=256)
+    openai_model: str = Field("gpt-4o-mini", min_length=3, max_length=64)
+
+
+def _upsert_local_env(updates: dict[str, str]) -> None:
+    """Safely update local gitignored `.env` without clobbering existing keys."""
+    env_path = PROJECT_ROOT / ".env"
+    lines = env_path.read_text(encoding="utf-8").splitlines() if env_path.is_file() else []
+    seen: set[str] = set()
+    new_lines: list[str] = []
+    for line in lines:
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or "=" not in line:
+            new_lines.append(line)
+            continue
+        k = line.split("=", 1)[0].strip()
+        if k in updates:
+            new_lines.append(f"{k}={updates[k]}")
+            seen.add(k)
+        else:
+            new_lines.append(line)
+    for k, v in updates.items():
+        if k not in seen:
+            new_lines.append(f"{k}={v}")
+    env_path.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+
+
+def _make_provider() -> LLMProvider:
+    s = get_settings()
+    return LLMProvider(
+        provider=s.llm_provider,
+        openai_api_key=s.openai_api_key,
+        openai_model=s.openai_model,
+        gemini_api_key=s.gemini_api_key,
+        gemini_model=s.gemini_model,
+    )
 
 
 def _build_agent_for_user(request: Request, db: Session, user: User) -> TextileStyleGuideAgent:
@@ -58,6 +102,7 @@ def _build_agent_for_user(request: Request, db: Session, user: User) -> TextileS
             "class_counts": out.class_counts,
             "detections": [d.model_dump(mode="json") for d in out.detections],
             "decision": out.decision.model_dump(mode="json"),
+            "image_urls": out.image_urls,
             "_summary": f"Inspected '{insp.original_filename}': {insp.detection_count} defect(s), recommendation={out.decision.recommendation.upper()}.",
         }
 
@@ -186,13 +231,7 @@ def _build_agent_for_user(request: Request, db: Session, user: User) -> TextileS
         "get_model_information": tool_get_model_information,
         "generate_report": tool_generate_report,
     }
-    provider = LLMProvider(
-        provider=s.llm_provider,
-        openai_api_key=s.openai_api_key,
-        openai_model=s.openai_model,
-        gemini_api_key=s.gemini_api_key,
-        gemini_model=s.gemini_model,
-    )
+    provider = _make_provider()
     return TextileStyleGuideAgent(tools=tools, llm_provider=provider)
 
 
@@ -220,20 +259,62 @@ def _conv_out(c: AgentConversation) -> AgentConversationOut:
 
 @router.get("/info")
 def agent_info(request: Request):
-    s = get_settings()
-    provider = LLMProvider(
-        provider=s.llm_provider,
-        openai_api_key=s.openai_api_key,
-        openai_model=s.openai_model,
-        gemini_api_key=s.gemini_api_key,
-        gemini_model=s.gemini_model,
-    )
+    provider = _make_provider()
     rag = getattr(request.app.state, "rag", None)
     return {
         "name": "Textile Style Guide — Intelligent Fabric Quality Assistant",
         "provider": provider.status().__dict__,
         "tools": TOOL_SPECS_METADATA,
         "knowledge_chunks_indexed": len(rag.chunks) if rag else 0,
+    }
+
+
+@router.post("/verify-provider")
+def verify_provider(_: User = Depends(get_current_user)):
+    """Execute a real lightweight live ping against the active LLM provider."""
+    provider = _make_provider()
+    result = provider.verify_connection()
+    return {
+        "verification": result,
+        "provider": provider.status().__dict__,
+    }
+
+
+@router.put("/provider-config")
+def update_provider_config(
+    body: ProviderConfigIn,
+    request: Request,
+    admin: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    """Save LLM provider/model/key safely into local gitignored `.env` and test live connection."""
+    updates: dict[str, str] = {
+        "LLM_PROVIDER": body.llm_provider,
+        "GEMINI_MODEL": body.gemini_model.strip(),
+        "OPENAI_MODEL": body.openai_model.strip(),
+    }
+    if body.gemini_api_key is not None and body.gemini_api_key.strip():
+        updates["GEMINI_API_KEY"] = body.gemini_api_key.strip()
+    if body.openai_api_key is not None and body.openai_api_key.strip():
+        updates["OPENAI_API_KEY"] = body.openai_api_key.strip()
+
+    _upsert_local_env(updates)
+    get_settings.cache_clear()
+    provider = _make_provider()
+    verification = provider.verify_connection()
+    log_activity(
+        db,
+        admin,
+        "agent.provider_config",
+        request,
+        "llm_provider",
+        provider.active_provider,
+        {"model": provider.active_model, "live_verified": verification.get("ok", False)},
+    )
+    db.commit()
+    return {
+        "verification": verification,
+        "provider": provider.status().__dict__,
     }
 
 
@@ -305,6 +386,7 @@ def _execute_chat(
         db.flush()
 
     tmp_path = None
+    uploaded_bytes: bytes | None = None
     if uploaded_file is not None:
         raw = uploaded_file.file.read(get_settings().max_upload_bytes + 1)
         if len(raw) > get_settings().max_upload_bytes:
@@ -317,6 +399,15 @@ def _execute_chat(
         key = f"agent_uploads/{user.id}/{uuid.uuid4().hex}_{uploaded_file.filename or 'fabric.jpg'}"
         storage.put(key, raw)
         tmp_path = str(storage.path_of(key))
+        uploaded_bytes = raw
+
+    # Load prior conversation turns BEFORE appending the new user message for true multi-turn memory
+    prior_rows = db.scalars(
+        select(AgentMessage)
+        .where(AgentMessage.conversation_id == conv.id)
+        .order_by(AgentMessage.created_at.asc())
+    ).all()
+    history = [{"role": r.role, "content": r.content} for r in prior_rows[-8:]]
 
     user_msg = AgentMessage(
         conversation_id=conv.id,
@@ -333,6 +424,8 @@ def _execute_chat(
         inspection_id=inspection_id,
         batch_id=batch_id,
         uploaded_image_path=tmp_path,
+        uploaded_image_bytes=uploaded_bytes,
+        history=history,
     )
 
     # Extract newly created inspection_id if inspect_fabric_image ran

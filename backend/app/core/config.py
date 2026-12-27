@@ -49,7 +49,7 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     openai_model: str = "gpt-4o-mini"
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.0-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     max_upload_mb: int = Field(15, ge=1, le=50)
     max_batch_files: int = Field(25, ge=1, le=100)
@@ -67,6 +67,16 @@ class Settings(BaseSettings):
             self.database_url = self.database_url.replace("postgres://", "postgresql+psycopg://", 1)
         elif self.database_url.startswith("postgresql://"):
             self.database_url = self.database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+        elif self.database_url.startswith("sqlite:///./"):
+            rel_db = self.database_url[len("sqlite:///./"):]
+            self.database_url = f"sqlite:///{(PROJECT_ROOT / rel_db).resolve().as_posix()}"
+
+        # Anchor relative directory paths to PROJECT_ROOT so launching from backend/ or repo root always works
+        for attr in ("model_dir", "storage_dir", "knowledge_docs_dir", "knowledge_index_dir", "reports_dir"):
+            raw = getattr(self, attr, "")
+            if raw and not Path(raw).is_absolute():
+                setattr(self, attr, str((PROJECT_ROOT / raw).resolve().as_posix()))
+
         if self.app_env == "production":
             if len(self.secret_key) < 32:
                 raise ValueError("SECRET_KEY must be >= 32 characters in production.")

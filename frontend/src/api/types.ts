@@ -107,6 +107,8 @@ export interface ToolTrace {
   arguments: Record<string, unknown>;
   status: string;
   summary: string;
+  duration_ms?: number;
+  step?: number;
   output?: Record<string, unknown>;
 }
 
@@ -117,13 +119,27 @@ export interface Citation {
   chunk_id: string;
 }
 
+export interface ProviderInfo {
+  provider: string;
+  model: string;
+  configured?: boolean;
+  live_verified?: boolean;
+  reasoning_mode?: string;
+  steps_executed?: number;
+  key_masked?: string | null;
+  fallback_used?: boolean;
+  fallback_reason?: string;
+  last_error?: string | null;
+  note?: string;
+}
+
 export interface AgentMessage {
   id: number;
   role: 'user' | 'assistant';
   content: string;
   tool_calls: ToolTrace[];
   citations: Citation[];
-  provider_info?: { provider: string; model: string; note?: string } | null;
+  provider_info?: ProviderInfo | null;
   inspection_id?: string | null;
   created_at: string;
 }

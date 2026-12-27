@@ -138,6 +138,12 @@ export const api = {
 
   // Agent (Textile Style Guide)
   agentInfo: () => request<{ name: string; provider: any; tools: Array<{ name: string; description: string }>; knowledge_chunks_indexed: number }>('/api/v1/agent/info'),
+  verifyAgentProvider: () => request<{ verification: { ok: boolean; provider: string; model: string; latency_ms: number; message: string }; provider: any }>('/api/v1/agent/verify-provider', { method: 'POST' }),
+  updateAgentProvider: (body: { llm_provider: string; gemini_api_key?: string; gemini_model: string }) =>
+    request<{ verification: { ok: boolean; provider: string; model: string; latency_ms: number; message: string }; provider: any }>('/api/v1/agent/provider-config', {
+      method: 'PUT',
+      body: JSON.stringify(body),
+    }),
   listConversations: () => request<AgentConversation[]>('/api/v1/agent/conversations'),
   deleteConversation: (id: string) => request<void>(`/api/v1/agent/conversations/${id}`, { method: 'DELETE' }),
   chatText: (payload: { message: string; conversation_id?: string | null; inspection_id?: string | null; batch_id?: string | null }) =>
